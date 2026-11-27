@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zara's Christmas Wishlist — Sale Hub & 4-Person Gift Tracker</title>
+  <title>Zara &amp; Leila's Christmas Wishlists — Sale Hub &amp; 4-Person Gift Tracker</title>
   <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Playfair Display -->
@@ -65,10 +65,10 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-cream-200">
       <div class="flex items-center gap-3 text-berry-600 mb-3">
         <div class="w-10 h-10 rounded-full bg-berry-100 flex items-center justify-center font-bold text-lg">!</div>
-        <h3 class="text-lg font-bold text-slate-900">Reset All Gift Claims?</h3>
+        <h3 id="resetModalTitle" class="text-lg font-bold text-slate-900">Reset Zara's Gift Claims?</h3>
       </div>
-      <p class="text-sm text-slate-600 leading-relaxed mb-6">
-        This will clear all "Claimed By" selections and "Purchased" checkmarks across all 10 deals for everyone viewing this tracker. Your 4 shopper names will stay saved.
+      <p id="resetModalDesc" class="text-sm text-slate-600 leading-relaxed mb-6">
+        This will clear all "Claimed By" selections and "Purchased" checkmarks on Zara's list for everyone viewing this tracker. Your 4 shopper names and Leila's claims will stay saved.
       </p>
       <div class="flex justify-end gap-3">
         <button id="cancelResetBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
@@ -98,10 +98,10 @@
           </div>
 
           <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-cream-50">
-            Zara's Christmas Wishlist — Sale Hub &amp; Gift Tracker
+            Zara &amp; Leila's Christmas Wishlists — Sale Hub
           </h1>
           <p class="text-forest-100/90 text-sm sm:text-base">
-            Shop verified Black Friday deals, copy promo codes, and claim gifts in real time so nobody buys duplicates.
+            Switch between Zara and Leila's lists below to shop verified Black Friday deals and claim gifts in real time.
           </p>
         </div>
 
@@ -113,16 +113,17 @@
             <svg class="w-4 h-4 text-gold-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
             </svg>
-            <span>Copy Claim Summary to Clipboard</span>
+            <span>Copy Full Claim Summary</span>
           </button>
 
           <a
+            id="goWishHeaderLink"
             href="https://gowish.com/s/e4fqku"
             target="_blank"
             rel="noopener noreferrer"
             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-forest-950 font-bold text-sm shadow-lg transition transform hover:-translate-y-0.5"
           >
-            <span>Open Full GoWish List</span>
+            <span id="goWishHeaderLabel">Open Zara's GoWish List</span>
             <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -133,16 +134,23 @@
   <!-- Main Content Container -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
+    <!-- Kid Switcher Tabs (Zara vs. Leila) -->
+    <section aria-label="Select Child Wishlist" class="bg-white rounded-2xl shadow-sm border border-cream-200 p-2 sm:p-2.5">
+      <div class="grid grid-cols-2 gap-2 sm:gap-3" id="kidTabsContainer">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
     <!-- Shopper Setup & Live Summary Panel -->
     <section class="bg-white rounded-2xl shadow-sm border border-cream-200 p-5 sm:p-6">
       <div class="flex flex-col xl:flex-row xl:items-start justify-between gap-6">
 
         <!-- Customizable 4-Shopper Name Bar -->
         <div class="flex-1">
-          <div class="flex items-center justify-between mb-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h2 class="text-sm font-bold uppercase tracking-wider text-forest-900 flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-berry-600 inline-block"></span>
-              4-Person Shopper Setup <span class="text-xs font-normal text-slate-500 lowercase">(tap any name to edit)</span>
+              4-Person Shopper Setup <span class="text-xs font-normal text-slate-500 lowercase">(shared across Zara &amp; Leila)</span>
             </h2>
           </div>
 
@@ -151,11 +159,16 @@
           </div>
         </div>
 
-        <!-- Overall Summary Metrics -->
-        <div class="xl:w-80 bg-cream-100/80 rounded-xl p-4 border border-cream-200 flex flex-col justify-between">
+        <!-- Active Kid Summary Metrics -->
+        <div class="xl:w-84 bg-cream-100/80 rounded-xl p-4 border border-cream-200 flex flex-col justify-between">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-forest-900 mb-2 flex items-center justify-between">
+            <span id="activeKidStatsLabel">Zara's List Progress</span>
+            <span id="combinedFamilyTotalBadge" class="text-slate-500 font-semibold normal-case">Combined: $0.00</span>
+          </div>
+
           <div class="grid grid-cols-3 gap-2 text-center">
             <div class="bg-white rounded-lg p-2.5 border border-cream-200">
-              <div class="text-xs font-medium text-slate-500">Total Deals</div>
+              <div class="text-xs font-medium text-slate-500">Deals</div>
               <div id="statTotal" class="text-xl font-bold text-slate-900 mt-0.5">10</div>
             </div>
             <div class="bg-white rounded-lg p-2.5 border border-cream-200">
@@ -169,7 +182,7 @@
           </div>
 
           <div class="mt-3 pt-3 border-t border-cream-200 flex items-center justify-between text-xs text-slate-600">
-            <span>Total Claimed Value:</span>
+            <span id="statSpentLabel">Zara Claimed Value:</span>
             <span id="statTotalSpent" class="font-bold text-sm text-forest-900">$0.00</span>
           </div>
         </div>
@@ -191,7 +204,7 @@
             id="openResetModalBtn"
             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-berry-100 text-berry-700 border border-berry-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
           >
-            <span>Reset Claims</span>
+            <span id="resetBtnLabel">Reset Zara's Claims</span>
           </button>
         </div>
       </div>
@@ -238,34 +251,8 @@
     </section>
 
     <!-- Additional Holiday Sale Notes Footer Section -->
-    <section class="bg-forest-50 rounded-2xl border border-forest-100 p-6 mt-8">
-      <div class="flex flex-wrap items-center gap-2.5 mb-4">
-        <span class="px-2.5 py-1 rounded-lg bg-forest-900 text-gold-100 text-xs font-bold uppercase tracking-wider">Holiday Shopping Tips</span>
-        <h2 class="text-lg font-bold text-forest-950">Additional Wishlist Sale Notes &amp; GoWish Reminder</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-        <div class="bg-white rounded-xl p-4 border border-forest-100 shadow-2xs">
-          <div class="font-bold text-forest-900 mb-1">1. Comfrt Hoodies &amp; Sweatpants</div>
-          <p class="text-slate-600 leading-relaxed">
-            Comfrt is running <strong>up to 80% off sitewide</strong> for Black Friday, plus an extra <strong>30% off orders over $95</strong>—great if one shopper bundles multiple Comfrt items from Zara's list.
-          </p>
-        </div>
-
-        <div class="bg-white rounded-xl p-4 border border-forest-100 shadow-2xs">
-          <div class="font-bold text-forest-900 mb-1">2. Tarte &amp; Medicube Skincare</div>
-          <p class="text-slate-600 leading-relaxed">
-            Check <strong>Ulta Beauty's holiday event</strong> for up to <strong>50% off</strong> select beauty and skincare brands alongside the Stylevana deal above.
-          </p>
-        </div>
-
-        <div class="bg-white rounded-xl p-4 border border-berry-200 shadow-2xs">
-          <div class="font-bold text-berry-700 mb-1">3. Sync with GoWish to Block Duplicates</div>
-          <p class="text-slate-600 leading-relaxed">
-            After selecting your name on a card here, tap <a href="https://gowish.com/s/e4fqku" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-forest-800 hover:text-forest-950">Open Full GoWish List ↗</a> and click <strong>"Reserve wish"</strong> on that item so anyone checking GoWish sees it's taken.
-          </p>
-        </div>
-      </div>
+    <section id="holidayTipsSection" class="bg-forest-50 rounded-2xl border border-forest-100 p-6 mt-8">
+      <!-- Rendered dynamically per active kid -->
     </section>
 
   </main>
@@ -273,7 +260,7 @@
   <!-- Subtle Page Footer -->
   <footer class="border-t border-cream-200 bg-white py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-      <span>Zara's Christmas Wishlist Tracker • GitHub Pages Ready</span>
+      <span>Zara &amp; Leila's Christmas Wishlists • Live Firebase + GitHub Pages Sync</span>
       <span>Prices &amp; promo codes verified for Black Friday / Holiday 2026.</span>
     </div>
   </footer>
@@ -298,141 +285,325 @@
     };
 
     const DB_ROOT_PATH = 'wishlistTracker/zara2026';
-    const LOCAL_STORAGE_KEY = 'zara_christmas_wishlist_v2';
+    const LOCAL_STORAGE_KEY = 'zara_leila_christmas_wishlist_v3';
 
     // =========================================================================
-    // 2. VERIFIED BLACK FRIDAY / HOLIDAY SALE ITEMS (10 ITEMS)
+    // 2. VERIFIED BLACK FRIDAY / HOLIDAY SALE ITEMS FOR ZARA & LEILA
     // =========================================================================
-    const INITIAL_DEALS = [
-      {
-        id: 'airpods-4-anc',
-        title: 'Apple AirPods 4 with Active Noise Cancellation',
-        category: 'Tech & Accessories',
-        store: 'Best Buy',
-        salePrice: 149.99,
-        originalPrice: 198.76,
-        note: 'H2 chip audio & active noise cancellation in an open-ear design',
-        promoCode: null,
-        promoLabel: null,
-        url: 'https://www.bestbuy.com/site/searchpage.jsp?st=Apple+AirPods+4+Active+Noise+Cancellation'
+    const KIDS_DATA = {
+      zara: {
+        id: 'zara',
+        name: 'Zara',
+        tabLabel: "Zara's Wishlist",
+        emoji: '🎄',
+        goWishUrl: 'https://gowish.com/s/e4fqku',
+        goWishLabel: "Open Zara's GoWish List",
+        deals: [
+          {
+            id: 'airpods-4-anc',
+            title: 'Apple AirPods 4 with Active Noise Cancellation',
+            category: 'Tech & Accessories',
+            store: 'Best Buy',
+            salePrice: 149.99,
+            originalPrice: 198.76,
+            note: 'H2 chip audio & active noise cancellation in an open-ear design',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.bestbuy.com/site/searchpage.jsp?st=Apple+AirPods+4+Active+Noise+Cancellation'
+          },
+          {
+            id: 'kendra-scott-elisa',
+            title: 'Kendra Scott Elisa Necklace in Rose Quartz',
+            category: 'Tech & Accessories',
+            store: 'Nordstrom',
+            salePrice: 40.20,
+            originalPrice: 60.00,
+            note: '15-inch gold-plated chain with a 2-inch extender',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.nordstrom.com/sr?keyword=Kendra+Scott+Elisa+Necklace+Rose+Quartz'
+          },
+          {
+            id: 'coach-soft-teri',
+            title: 'Coach Outlet Soft Teri Shoulder Bag',
+            category: 'Handbags',
+            store: 'ShopSimon',
+            salePrice: 199.00,
+            originalPrice: 325.00,
+            note: 'Includes two detachable straps for shoulder or crossbody wear',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://shop.simon.com/search?q=Coach+Outlet+Soft+Teri+Shoulder+Bag'
+          },
+          {
+            id: 'coach-nolita-19',
+            title: 'Coach Outlet Nolita 19',
+            category: 'Handbags',
+            store: 'ShopSimon',
+            salePrice: 109.00,
+            originalPrice: 175.00,
+            note: 'Includes two built-in credit card slots inside a compact frame',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://shop.simon.com/search?q=Coach+Outlet+Nolita+19'
+          },
+          {
+            id: 'comfrt-snak-hoodie',
+            title: 'Comfrt Snak Kids Hoodie',
+            category: 'Apparel & Footwear',
+            store: 'Comfrt',
+            salePrice: 35.00,
+            originalPrice: 75.00,
+            note: 'Stacks with Comfrt Black Friday sitewide sale (up to 80% off)',
+            promoCode: null,
+            promoLabel: '30% off $95+ Black Friday promo',
+            url: 'https://comfrt.com/search?q=Kids+Hoodie'
+          },
+          {
+            id: 'ugg-tasman-ii',
+            title: 'UGG Tasman II Flat Shoes',
+            category: 'Apparel & Footwear',
+            store: 'Cettire',
+            salePrice: 107.99,
+            originalPrice: 199.50,
+            note: 'Qualifies for an extra 10% off your first purchase with code below',
+            promoCode: 'G134081',
+            promoLabel: '10% off first purchase',
+            url: 'https://www.cettire.com/products/ugg-tasman-ii-platform-mules-960542190/cmVhY3Rpb24vcHJvZHVjdDp6ZmNOVEJmbVlpQkNDdjlOaw==?lng=en'
+          },
+          {
+            id: 'adidas-samba-og',
+            title: 'adidas Samba OG Shoes',
+            category: 'Apparel & Footwear',
+            store: "DICK'S Sporting Goods",
+            salePrice: 62.97,
+            originalPrice: 109.99,
+            note: 'Durable leather uppers with classic gum soles for daily wear',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=adidas+Samba+OG'
+          },
+          {
+            id: 'bio-ionic-twist',
+            title: 'Bio Ionic Twist Interchangeable 3-in-1 Curling Iron',
+            category: 'Hair Tools & Skincare',
+            store: 'Sephora',
+            salePrice: 139.00,
+            originalPrice: 199.00,
+            note: 'Includes three swappable ceramic barrels and six heat settings',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.sephora.com/search?keyword=Bio+Ionic+Twist+3-in-1+Curling+Iron'
+          },
+          {
+            id: 'wavytalk-5-in-1',
+            title: 'Wavytalk 5 in 1 Curling Iron Set',
+            category: 'Hair Tools & Skincare',
+            store: 'Wavytalk',
+            salePrice: 52.49,
+            originalPrice: 69.99,
+            note: 'Drops lower with promo code below and includes a thermal blowout brush',
+            promoCode: 'WA30',
+            promoLabel: null,
+            url: 'https://www.wavytalk.com/search?q=5+in+1+Curling+Iron'
+          },
+          {
+            id: 'medicube-zero-pore',
+            title: 'Medicube Zero Pore Pad 2.0 (70ct)',
+            category: 'Hair Tools & Skincare',
+            store: 'Stylevana',
+            salePrice: 14.40,
+            originalPrice: 31.00,
+            note: 'Lowest price in 30 days with 70 exfoliating pads',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.stylevana.com/en_US/catalogsearch/result/?q=Medicube+Zero+Pore+Pad+2.0'
+          }
+        ],
+        tips: [
+          {
+            title: '1. Comfrt Hoodies & Sweatpants',
+            body: 'Comfrt is running <strong>up to 80% off sitewide</strong> for Black Friday, plus an extra <strong>30% off orders over $95</strong>—great if one shopper bundles multiple Comfrt items from Zara\'s list.'
+          },
+          {
+            title: '2. Tarte & Medicube Skincare',
+            body: 'Check <strong>Ulta Beauty\'s holiday event</strong> for up to <strong>50% off</strong> select beauty and skincare brands alongside the Stylevana deal above.'
+          },
+          {
+            title: '3. Sync with GoWish to Block Duplicates',
+            body: 'After selecting your name on a card here, tap <a href="https://gowish.com/s/e4fqku" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-forest-800 hover:text-forest-950">Open Zara\'s GoWish List ↗</a> and click <strong>"Reserve wish"</strong> on that item so anyone checking GoWish sees it\'s taken.'
+          }
+        ]
       },
-      {
-        id: 'kendra-scott-elisa',
-        title: 'Kendra Scott Elisa Necklace in Rose Quartz',
-        category: 'Tech & Accessories',
-        store: 'Nordstrom',
-        salePrice: 40.20,
-        originalPrice: 60.00,
-        note: '15-inch gold-plated chain with a 2-inch extender',
-        promoCode: null,
-        promoLabel: null,
-        url: 'https://www.nordstrom.com/sr?keyword=Kendra+Scott+Elisa+Necklace+Rose+Quartz'
-      },
-      {
-        id: 'coach-soft-teri',
-        title: 'Coach Outlet Soft Teri Shoulder Bag',
-        category: 'Handbags',
-        store: 'ShopSimon',
-        salePrice: 199.00,
-        originalPrice: 325.00,
-        note: 'Includes two detachable straps for shoulder or crossbody wear',
-        promoCode: null,
-        promoLabel: null,
-        url: 'https://shop.simon.com/search?q=Coach+Outlet+Soft+Teri+Shoulder+Bag'
-      },
-      {
-        id: 'coach-nolita-19',
-        title: 'Coach Outlet Nolita 19',
-        category: 'Handbags',
-        store: 'ShopSimon',
-        salePrice: 109.00,
-        originalPrice: 175.00,
-        note: 'Includes two built-in credit card slots inside a compact frame',
-        promoCode: null,
-        promoLabel: null,
-        url: 'https://shop.simon.com/search?q=Coach+Outlet+Nolita+19'
-      },
-      {
-        id: 'comfrt-snak-hoodie',
-        title: 'Comfrt Snak Kids Hoodie',
-        category: 'Apparel & Footwear',
-        store: 'Comfrt',
-        salePrice: 35.00,
-        originalPrice: 75.00,
-        note: 'Stacks with Comfrt Black Friday sitewide sale (up to 80% off)',
-        promoCode: null,
-        promoLabel: '30% off $95+ Black Friday promo',
-        url: 'https://comfrt.com/search?q=Kids+Hoodie'
-      },
-      {
-        id: 'ugg-tasman-ii',
-        title: 'UGG Tasman II Flat Shoes',
-        category: 'Apparel & Footwear',
-        store: 'Cettire',
-        salePrice: 107.99,
-        originalPrice: 199.50,
-        note: 'Qualifies for an extra 10% off your first purchase with code below',
-        promoCode: 'G134081',
-        promoLabel: '10% off first purchase',
-        url: 'https://www.cettire.com/search?q=UGG+Tasman+II'
-      },
-      {
-        id: 'adidas-samba-og',
-        title: 'adidas Samba OG Shoes',
-        category: 'Apparel & Footwear',
-        store: "DICK'S Sporting Goods",
-        salePrice: 62.97,
-        originalPrice: 109.99,
-        note: 'Durable leather uppers with classic gum soles for daily wear',
-        promoCode: null,
-        promoLabel: null,
-        url: 'https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=adidas+Samba+OG'
-      },
-      {
-        id: 'bio-ionic-twist',
-        title: 'Bio Ionic Twist Interchangeable 3-in-1 Curling Iron',
-        category: 'Hair Tools & Skincare',
-        store: 'Sephora',
-        salePrice: 139.00,
-        originalPrice: 199.00,
-        note: 'Includes three swappable ceramic barrels and six heat settings',
-        promoCode: null,
-        promoLabel: null,
-        url: 'https://www.sephora.com/search?keyword=Bio+Ionic+Twist+3-in-1+Curling+Iron'
-      },
-      {
-        id: 'wavytalk-5-in-1',
-        title: 'Wavytalk 5 in 1 Curling Iron Set',
-        category: 'Hair Tools & Skincare',
-        store: 'Wavytalk',
-        salePrice: 52.49,
-        originalPrice: 69.99,
-        note: 'Drops lower with promo code below and includes a thermal blowout brush',
-        promoCode: 'WA30',
-        promoLabel: null,
-        url: 'https://www.wavytalk.com/search?q=5+in+1+Curling+Iron'
-      },
-      {
-        id: 'medicube-zero-pore',
-        title: 'Medicube Zero Pore Pad 2.0 (70ct)',
-        category: 'Hair Tools & Skincare',
-        store: 'Stylevana',
-        salePrice: 14.40,
-        originalPrice: 31.00,
-        note: 'Lowest price in 30 days with 70 exfoliating pads',
-        promoCode: null,
-        promoLabel: null,
-        url: 'https://www.stylevana.com/en_US/catalogsearch/result/?q=Medicube+Zero+Pore+Pad+2.0'
+      leila: {
+        id: 'leila',
+        name: 'Leila',
+        tabLabel: "Leila's Wishlist",
+        emoji: '🎁',
+        goWishUrl: 'https://gowish.com/',
+        goWishLabel: 'Open GoWish App / Site',
+        deals: [
+          {
+            id: 'leila-lululemon-wristlet',
+            title: 'Dual Pouch Wristlet (Downtown Tan/Vapor/Silver)',
+            category: 'Bags & Jewelry',
+            store: 'lululemon',
+            salePrice: 24.00,
+            originalPrice: 48.00,
+            note: '50% off during lululemon Black Friday sale — detachable dual zip pouches',
+            promoCode: null,
+            promoLabel: '50% Off Black Friday Doorbuster',
+            url: 'https://shop.lululemon.com/search?Ntt=Dual+Pouch+Wristlet'
+          },
+          {
+            id: 'leila-kendra-elisa',
+            title: 'Kendra Scott Elisa Pendant Necklace (Rose Quartz)',
+            category: 'Bags & Jewelry',
+            store: 'Nordstrom',
+            salePrice: 40.20,
+            originalPrice: 60.00,
+            note: '15-inch 14k gold-plated chain with 2-inch extender',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.nordstrom.com/sr?keyword=Kendra+Scott+Elisa+Necklace+Rose+Quartz'
+          },
+          {
+            id: 'leila-kendra-emilie',
+            title: 'Kendra Scott Emilie Link Bracelet (Iridescent Drusy)',
+            category: 'Bags & Jewelry',
+            store: 'Kendra Scott',
+            salePrice: 44.10,
+            originalPrice: 63.00,
+            note: '30% off during Kendra Scott Yellow Friday / Black Friday event',
+            promoCode: null,
+            promoLabel: '30% Off Yellow Friday Sale',
+            url: 'https://www.kendrascott.com/search?q=Emilie+Link+Bracelet'
+          },
+          {
+            id: 'leila-ugg-blanket',
+            title: 'UGG Euphoria Plush Faux Fur Throw Blanket (50" x 70", White Snow)',
+            category: 'Bedroom & Cozy Home',
+            store: 'Nordstrom',
+            salePrice: 59.99,
+            originalPrice: 138.00,
+            note: 'Extra fluffy reversible faux fur throw blanket — over 55% off',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.nordstrom.com/sr?keyword=UGG+Euphoria+Throw+Blanket'
+          },
+          {
+            id: 'leila-vabches-vanity',
+            title: 'Vabches Vanity Desk with Lighted Mirror & Storage Stool (White)',
+            category: 'Bedroom & Cozy Home',
+            store: "Macy's",
+            salePrice: 119.99,
+            originalPrice: 135.99,
+            note: '39.8" makeup vanity table with 3 LED lighting modes & built-in charging station',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.macys.com/shop/featured/vabches-vanity-desk'
+          },
+          {
+            id: 'leila-hollister-comforter',
+            title: 'Hollister Reversible Jersey Puff Comforter Set (Pink/Brown Stripe)',
+            category: 'Bedroom & Cozy Home',
+            store: 'Hollister',
+            salePrice: 38.47,
+            originalPrice: 54.95,
+            note: '30% off everything during Hollister Black Friday Sale',
+            promoCode: null,
+            promoLabel: '30% Off Sitewide Black Friday',
+            url: 'https://www.hollisterco.com/shop/us/search?searchTerm=Reversible+Jersey+Puff+Comforter'
+          },
+          {
+            id: 'leila-comfrt-blanket',
+            title: 'Comfrt Dreamer Blanket (Savannah Cat / Mocha Milk)',
+            category: 'Bedroom & Cozy Home',
+            store: 'Comfrt',
+            salePrice: 69.30,
+            originalPrice: 99.00,
+            note: 'Drops to $69.30 when stacked with Comfrt\'s extra 30% off $95+ Black Friday promo',
+            promoCode: null,
+            promoLabel: 'Extra 30% Off Orders $95+',
+            url: 'https://comfrt.com/search?q=Dreamer+Blanket'
+          },
+          {
+            id: 'leila-comfrt-sweats-hoodie',
+            title: 'Comfrt Basic Wide Leg Sweatpants (Onyx Black) or Kids Hoodie',
+            category: 'Apparel & Shoes',
+            store: 'Comfrt',
+            salePrice: 35.00,
+            originalPrice: 75.00,
+            note: 'Black Friday sale price — stack 2+ items to unlock an extra 30% off $95+',
+            promoCode: null,
+            promoLabel: 'Up to 80% Off + Extra 30% Off $95+',
+            url: 'https://comfrt.com/search?q=Basic+Wide+Leg+Sweatpants'
+          },
+          {
+            id: 'leila-whitefox-hoodie',
+            title: 'White Fox Offstage / "Chase the Sun" Oversized Hoodie',
+            category: 'Apparel & Shoes',
+            store: 'White Fox Boutique',
+            salePrice: 52.49,
+            originalPrice: 74.99,
+            note: '30% off sitewide during White Fox Black Friday Sale (Lemon Ditsy, Leopard, Sky Blue)',
+            promoCode: null,
+            promoLabel: '30% Off Sitewide Black Friday',
+            url: 'https://whitefoxboutique.com/search?q=Offstage+Oversized+Hoodie'
+          },
+          {
+            id: 'leila-adidas-samba',
+            title: 'adidas Samba OG Sneakers (White Coral Pink / Aurora Coffee)',
+            category: 'Apparel & Shoes',
+            store: "DICK'S Sporting Goods",
+            salePrice: 62.97,
+            originalPrice: 109.99,
+            note: 'Classic leather upper with gum sole',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=adidas+Samba+OG'
+          },
+          {
+            id: 'leila-touchland-set',
+            title: 'Touchland Power Mist Top Five Hydrating Hand Sanitizer Set (5 pk)',
+            category: 'Beauty & Gifts',
+            store: 'Ulta Beauty',
+            salePrice: 23.62,
+            originalPrice: 33.75,
+            note: '30% off the entire Touchland brand during Ulta Black Friday',
+            promoCode: null,
+            promoLabel: '30% Off Touchland at Ulta',
+            url: 'https://www.ulta.com/brand/touchland'
+          },
+          {
+            id: 'leila-laneige-mask',
+            title: 'LANEIGE Lip Sleeping Mask — Gingerbread',
+            category: 'Beauty & Gifts',
+            store: 'Sephora',
+            salePrice: 18.75,
+            originalPrice: 25.00,
+            note: '25% off at Sephora Black Friday (select shades up to 50% off on Amazon)',
+            promoCode: null,
+            promoLabel: '25% Off Sephora Black Friday',
+            url: 'https://www.sephora.com/search?keyword=LANEIGE+Lip+Sleeping+Mask+Gingerbread'
+          }
+        ],
+        tips: [
+          {
+            title: '1. Bundle Comfrt & White Fox Hoodies',
+            body: 'Comfrt\'s <strong>extra 30% off $95+</strong> stacks on top of their $35 sweatpants and hoodies (plus the Dreamer Blanket), and White Fox Boutique is running <strong>30% off sitewide</strong> for Black Friday.'
+          },
+          {
+            title: '2. Beauty & Stocking Stuffers at Ulta / Sephora',
+            body: 'Ulta has <strong>30% off all Touchland</strong> mists, and Sephora/Amazon have <strong>25%–50% off LANEIGE</strong> lip masks and <strong>Summer Fridays</strong> minis.'
+          },
+          {
+            title: '3. Jellycat Amuseables & Squishies',
+            body: 'Jellycat Amuseables (<strong>Pickle $28, Pretzel $30, Happy Boiled Egg $23</strong>) rarely go on sale and sell out fast—grab those early at Nordstrom or Jellycat.com if someone claims them.'
+          }
+        ]
       }
-    ];
-
-    const CATEGORY_TABS = [
-      { id: 'all', label: 'All' },
-      { id: 'Tech & Accessories', label: 'Tech & Accessories' },
-      { id: 'Handbags', label: 'Handbags' },
-      { id: 'Apparel & Footwear', label: 'Apparel & Footwear' },
-      { id: 'Hair Tools & Skincare', label: 'Hair Tools & Skincare' }
-    ];
+    };
 
     const STATUS_FILTERS = [
       { id: 'all', label: 'All Items' },
@@ -441,11 +612,15 @@
     ];
 
     // =========================================================================
-    // 3. APPLICATION STATE & SYNC ENGINE
+    // 3. APPLICATION STATE & MULTI-KID SYNC ENGINE
     // =========================================================================
     let appState = {
+      activeKid: 'zara', // 'zara' | 'leila'
       shoppers: ['Shopper 1', 'Shopper 2', 'Shopper 3', 'Shopper 4'],
-      claims: {}, // { [itemId]: { shopperIndex: number | null, purchased: boolean } }
+      claimsByKid: {
+        zara: {},
+        leila: {}
+      },
       selectedCategory: 'all',
       selectedStatus: 'all',
       searchQuery: ''
@@ -455,6 +630,21 @@
     let isCloudConfigured = Boolean(firebaseConfig.databaseURL && firebaseConfig.databaseURL.trim() !== '');
     let isCloudConnected = false;
     let shopperDebounceTimer = null;
+
+    function getActiveKidConfig() {
+      return KIDS_DATA[appState.activeKid] || KIDS_DATA.zara;
+    }
+
+    function getActiveKidDeals() {
+      return getActiveKidConfig().deals;
+    }
+
+    function getActiveKidClaims() {
+      if (!appState.claimsByKid[appState.activeKid]) {
+        appState.claimsByKid[appState.activeKid] = {};
+      }
+      return appState.claimsByKid[appState.activeKid];
+    }
 
     function updateConnectionPill(mode) {
       const pill = document.getElementById('syncStatusPill');
@@ -474,14 +664,28 @@
 
     function loadFromLocalStorage() {
       try {
-        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
+        // Check new v3 storage first, then migrate v2 Zara storage if present
+        const rawV3 = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (rawV3) {
+          const parsed = JSON.parse(rawV3);
           if (Array.isArray(parsed.shoppers) && parsed.shoppers.length === 4) {
             appState.shoppers = parsed.shoppers;
           }
-          if (parsed.claims && typeof parsed.claims === 'object') {
-            appState.claims = parsed.claims;
+          if (parsed.claimsByKid && typeof parsed.claimsByKid === 'object') {
+            appState.claimsByKid.zara = parsed.claimsByKid.zara || {};
+            appState.claimsByKid.leila = parsed.claimsByKid.leila || {};
+          }
+          return;
+        }
+
+        const rawV2 = localStorage.getItem('zara_christmas_wishlist_v2');
+        if (rawV2) {
+          const parsedV2 = JSON.parse(rawV2);
+          if (Array.isArray(parsedV2.shoppers) && parsedV2.shoppers.length === 4) {
+            appState.shoppers = parsedV2.shoppers;
+          }
+          if (parsedV2.claims && typeof parsedV2.claims === 'object') {
+            appState.claimsByKid.zara = parsedV2.claims;
           }
         }
       } catch (err) {
@@ -493,7 +697,7 @@
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
           shoppers: appState.shoppers,
-          claims: appState.claims
+          claimsByKid: appState.claimsByKid
         }));
       } catch (err) {
         console.error('Error saving to localStorage:', err);
@@ -501,7 +705,6 @@
     }
 
     function initStorageAndSync() {
-      // Always hydrate from localStorage first for instant zero-latency render
       loadFromLocalStorage();
       refreshAll();
 
@@ -515,7 +718,6 @@
         const app = initializeApp(firebaseConfig);
         firebaseDb = getDatabase(app);
 
-        // Monitor live connection status via Firebase .info/connected
         const connectedRef = ref(firebaseDb, '.info/connected');
         onValue(connectedRef, (snap) => {
           if (snap.val() === true) {
@@ -527,15 +729,13 @@
           }
         });
 
-        // Listen to shared wishlist state in real time
         const sharedStateRef = ref(firebaseDb, DB_ROOT_PATH);
         onValue(sharedStateRef, (snapshot) => {
           const remoteData = snapshot.val();
           if (!remoteData) {
-            // Seed initial state to Firebase if database path is empty
             update(sharedStateRef, {
               shoppers: appState.shoppers,
-              claims: appState.claims
+              claimsByKid: appState.claimsByKid
             }).catch(err => {
               console.error('Initial Firebase seed failed:', err);
               updateConnectionPill('fallback');
@@ -546,7 +746,13 @@
           if (Array.isArray(remoteData.shoppers) && remoteData.shoppers.length === 4) {
             appState.shoppers = remoteData.shoppers;
           }
-          appState.claims = remoteData.claims || {};
+
+          // Preserve any legacy top-level claims under Zara while syncing claimsByKid
+          const legacyZaraClaims = remoteData.claims || {};
+          const remoteByKid = remoteData.claimsByKid || {};
+
+          appState.claimsByKid.zara = remoteByKid.zara || legacyZaraClaims || {};
+          appState.claimsByKid.leila = remoteByKid.leila || {};
 
           saveToLocalStorage();
           refreshAll(true);
@@ -578,23 +784,37 @@
     function persistSingleClaim(itemId) {
       saveToLocalStorage();
       if (isCloudConfigured && firebaseDb) {
-        const claimData = appState.claims[itemId] || { shopperIndex: null, purchased: false };
-        update(ref(firebaseDb, `${DB_ROOT_PATH}/claims`), {
-          [itemId]: claimData
-        }).catch(err => {
+        const kidId = appState.activeKid;
+        const kidClaims = getActiveKidClaims();
+        const claimData = kidClaims[itemId] || { shopperIndex: null, purchased: false };
+
+        const updates = {
+          [`claimsByKid/${kidId}/${itemId}`]: claimData
+        };
+        // Keep legacy Zara path mirrored for backward compatibility
+        if (kidId === 'zara') {
+          updates[`claims/${itemId}`] = claimData;
+        }
+
+        update(ref(firebaseDb, DB_ROOT_PATH), updates).catch(err => {
           console.error('Failed to sync claim to Firebase:', err);
           updateConnectionPill('fallback');
         });
       }
     }
 
-    function persistAllClaimsReset() {
-      appState.claims = {};
+    function persistActiveKidClaimsReset() {
+      const kidId = appState.activeKid;
+      appState.claimsByKid[kidId] = {};
       saveToLocalStorage();
       if (isCloudConfigured && firebaseDb) {
-        update(ref(firebaseDb, DB_ROOT_PATH), {
-          claims: {}
-        }).catch(err => {
+        const updates = {
+          [`claimsByKid/${kidId}`]: {}
+        };
+        if (kidId === 'zara') {
+          updates['claims'] = {};
+        }
+        update(ref(firebaseDb, DB_ROOT_PATH), updates).catch(err => {
           console.error('Failed to reset claims in Firebase:', err);
           updateConnectionPill('fallback');
         });
@@ -647,6 +867,74 @@
     // =========================================================================
     // 5. UI RENDERING FUNCTIONS
     // =========================================================================
+    function renderKidTabs() {
+      const container = document.getElementById('kidTabsContainer');
+      const kidsList = [KIDS_DATA.zara, KIDS_DATA.leila];
+
+      container.innerHTML = kidsList.map(kid => {
+        const isActive = appState.activeKid === kid.id;
+        const claimsObj = appState.claimsByKid[kid.id] || {};
+        const claimedCount = kid.deals.filter(d => {
+          const c = claimsObj[d.id];
+          return c && c.shopperIndex !== null && c.shopperIndex !== undefined;
+        }).length;
+
+        const activeClasses = isActive
+          ? 'bg-forest-900 text-white border-forest-900 shadow-sm'
+          : 'bg-cream-50 text-slate-700 border-transparent hover:bg-cream-100 hover:text-forest-900';
+
+        const badgeClasses = isActive
+          ? 'bg-gold-500 text-forest-950'
+          : 'bg-white text-slate-700 border border-cream-200';
+
+        return `
+          <button
+            type="button"
+            data-kid="${kid.id}"
+            class="kid-tab-btn flex items-center justify-between gap-2 px-4 py-3.5 rounded-xl border text-left transition cursor-pointer ${activeClasses}"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-xl shrink-0" aria-hidden="true">${kid.emoji}</span>
+              <div class="truncate">
+                <div class="font-serif text-base sm:text-lg font-bold leading-tight truncate">${kid.tabLabel}</div>
+                <div class="text-[11px] sm:text-xs ${isActive ? 'text-forest-100' : 'text-slate-500'}">
+                  ${claimedCount} of ${kid.deals.length} deals claimed
+                </div>
+              </div>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-extrabold ${badgeClasses}">
+              ${kid.deals.length} Deals
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.kid-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextKid = btn.dataset.kid;
+          if (nextKid !== appState.activeKid) {
+            appState.activeKid = nextKid;
+            appState.selectedCategory = 'all';
+            appState.selectedStatus = 'all';
+            appState.searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            refreshAll();
+          }
+        });
+      });
+
+      // Update Header GoWish button & Reset Modal/Button labels for active kid
+      const activeConfig = getActiveKidConfig();
+      document.getElementById('goWishHeaderLink').href = activeConfig.goWishUrl;
+      document.getElementById('goWishHeaderLabel').textContent = activeConfig.goWishLabel;
+      document.getElementById('resetBtnLabel').textContent = `Reset ${activeConfig.name}'s Claims`;
+      document.getElementById('resetModalTitle').textContent = `Reset ${activeConfig.name}'s Gift Claims?`;
+
+      const otherKidName = activeConfig.id === 'zara' ? 'Leila' : 'Zara';
+      document.getElementById('resetModalDesc').textContent =
+        `This will clear all "Claimed By" selections and "Purchased" checkmarks on ${activeConfig.name}'s list for everyone viewing this tracker. Your 4 shopper names and ${otherKidName}'s claims will stay saved.`;
+    }
+
     function renderShopperSetup(preserveFocus = false) {
       const activeElement = document.activeElement;
       const focusedIdx = preserveFocus && activeElement && activeElement.classList.contains('shopper-name-input')
@@ -663,15 +951,28 @@
       ];
 
       container.innerHTML = appState.shoppers.map((name, idx) => {
-        let count = 0;
-        let total = 0;
-        INITIAL_DEALS.forEach(item => {
-          const claim = appState.claims[item.id];
+        let zaraCount = 0;
+        let zaraTotal = 0;
+        KIDS_DATA.zara.deals.forEach(item => {
+          const claim = (appState.claimsByKid.zara || {})[item.id];
           if (claim && claim.shopperIndex === idx) {
-            count++;
-            total += item.salePrice;
+            zaraCount++;
+            zaraTotal += item.salePrice;
           }
         });
+
+        let leilaCount = 0;
+        let leilaTotal = 0;
+        KIDS_DATA.leila.deals.forEach(item => {
+          const claim = (appState.claimsByKid.leila || {})[item.id];
+          if (claim && claim.shopperIndex === idx) {
+            leilaCount++;
+            leilaTotal += item.salePrice;
+          }
+        });
+
+        const combinedCount = zaraCount + leilaCount;
+        const combinedTotal = zaraTotal + leilaTotal;
 
         return `
           <div class="rounded-xl border border-cream-200 bg-cream-50/70 p-3 flex flex-col justify-between transition focus-within:border-forest-700 focus-within:ring-2 focus-within:ring-forest-700/15">
@@ -680,7 +981,7 @@
                 Person ${idx + 1}
               </span>
               <span class="text-xs font-semibold text-slate-600">
-                ${count} ${count === 1 ? 'item' : 'items'} • <strong class="text-forest-900">${formatCurrency(total)}</strong>
+                ${combinedCount} ${combinedCount === 1 ? 'item' : 'items'} • <strong class="text-forest-900">${formatCurrency(combinedTotal)}</strong>
               </span>
             </div>
             <input
@@ -691,6 +992,10 @@
               aria-label="Name for Shopper ${idx + 1}"
               class="shopper-name-input w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-forest-700"
             />
+            <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
+              <span>Zara: ${formatCurrency(zaraTotal)} (${zaraCount})</span>
+              <span>Leila: ${formatCurrency(leilaTotal)} (${leilaCount})</span>
+            </div>
           </div>
         `;
       }).join('');
@@ -709,7 +1014,6 @@
         });
       });
 
-      // Restore cursor position if remote snapshot fired while typing
       if (focusedIdx !== null) {
         const targetInput = container.querySelector(`input[data-shopper-idx="${focusedIdx}"]`);
         if (targetInput) {
@@ -735,37 +1039,59 @@
     }
 
     function renderSummaryStats() {
-      let claimedCount = 0;
-      let totalSpent = 0;
+      const activeConfig = getActiveKidConfig();
+      const activeDeals = activeConfig.deals;
+      const activeClaims = getActiveKidClaims();
 
-      INITIAL_DEALS.forEach(item => {
-        const claim = appState.claims[item.id];
+      let claimedCount = 0;
+      let activeKidSpent = 0;
+
+      activeDeals.forEach(item => {
+        const claim = activeClaims[item.id];
         if (claim && claim.shopperIndex !== null && claim.shopperIndex !== undefined) {
           claimedCount++;
-          totalSpent += item.salePrice;
+          activeKidSpent += item.salePrice;
         }
       });
 
-      const unclaimedCount = INITIAL_DEALS.length - claimedCount;
+      // Compute combined total across both Zara and Leila
+      let combinedSpent = 0;
+      ['zara', 'leila'].forEach(kId => {
+        const kClaims = appState.claimsByKid[kId] || {};
+        KIDS_DATA[kId].deals.forEach(item => {
+          const c = kClaims[item.id];
+          if (c && c.shopperIndex !== null && c.shopperIndex !== undefined) {
+            combinedSpent += item.salePrice;
+          }
+        });
+      });
 
-      document.getElementById('statTotal').textContent = INITIAL_DEALS.length;
+      const unclaimedCount = activeDeals.length - claimedCount;
+
+      document.getElementById('activeKidStatsLabel').textContent = `${activeConfig.name}'s List Progress`;
+      document.getElementById('combinedFamilyTotalBadge').textContent = `Both Kids: ${formatCurrency(combinedSpent)}`;
+      document.getElementById('statTotal').textContent = activeDeals.length;
       document.getElementById('statAvailable').textContent = unclaimedCount;
       document.getElementById('statClaimed').textContent = claimedCount;
-      document.getElementById('statTotalSpent').textContent = formatCurrency(totalSpent);
+      document.getElementById('statSpentLabel').textContent = `${activeConfig.name} Claimed Value:`;
+      document.getElementById('statTotalSpent').textContent = formatCurrency(activeKidSpent);
     }
 
     function renderFilters() {
-      // Category Tabs
+      const activeDeals = getActiveKidDeals();
+      const uniqueCategories = ['all', ...new Set(activeDeals.map(d => d.category))];
+
       const catContainer = document.getElementById('categoryTabsContainer');
-      catContainer.innerHTML = CATEGORY_TABS.map(tab => {
-        const isActive = appState.selectedCategory === tab.id;
+      catContainer.innerHTML = uniqueCategories.map(cat => {
+        const label = cat === 'all' ? 'All' : cat;
+        const isActive = appState.selectedCategory === cat;
         const baseClasses = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border';
         const stateClasses = isActive
           ? 'bg-forest-900 text-white border-forest-900 shadow-xs'
           : 'bg-cream-50 text-slate-700 border-cream-200 hover:border-forest-700 hover:text-forest-900';
         return `
-          <button data-cat="${tab.id}" class="cat-tab-btn ${baseClasses} ${stateClasses}">
-            ${tab.label}
+          <button data-cat="${cat}" class="cat-tab-btn ${baseClasses} ${stateClasses}">
+            ${label}
           </button>
         `;
       }).join('');
@@ -778,7 +1104,6 @@
         });
       });
 
-      // Status Pills
       const statusContainer = document.getElementById('statusPillsContainer');
       statusContainer.innerHTML = STATUS_FILTERS.map(st => {
         const isActive = appState.selectedStatus === st.id;
@@ -807,11 +1132,15 @@
         case 'Tech & Accessories':
           return 'bg-sky-50 text-sky-800 border-sky-200';
         case 'Handbags':
+        case 'Bags & Jewelry':
           return 'bg-amber-50 text-amber-900 border-amber-200';
         case 'Apparel & Footwear':
           return 'bg-emerald-50 text-emerald-900 border-emerald-200';
         case 'Hair Tools & Skincare':
+        case 'Beauty & Gifts':
           return 'bg-rose-50 text-rose-800 border-rose-200';
+        case 'Bedroom & Cozy Home':
+          return 'bg-indigo-50 text-indigo-800 border-indigo-200';
         default:
           return 'bg-slate-100 text-slate-700 border-slate-200';
       }
@@ -820,21 +1149,20 @@
     function renderDealsGrid() {
       const grid = document.getElementById('dealsGrid');
       const emptyState = document.getElementById('emptyState');
+      const activeDeals = getActiveKidDeals();
+      const activeClaims = getActiveKidClaims();
 
-      const filteredItems = INITIAL_DEALS.filter(item => {
-        const claim = appState.claims[item.id];
+      const filteredItems = activeDeals.filter(item => {
+        const claim = activeClaims[item.id];
         const isClaimed = claim && claim.shopperIndex !== null && claim.shopperIndex !== undefined;
 
-        // Category check
         if (appState.selectedCategory !== 'all' && item.category !== appState.selectedCategory) {
           return false;
         }
 
-        // Availability status check
         if (appState.selectedStatus === 'unclaimed' && isClaimed) return false;
         if (appState.selectedStatus === 'claimed' && !isClaimed) return false;
 
-        // Search query check
         if (appState.searchQuery.trim() !== '') {
           const q = appState.searchQuery.toLowerCase().trim();
           const haystack = [
@@ -859,7 +1187,7 @@
       emptyState.classList.add('hidden');
 
       grid.innerHTML = filteredItems.map(item => {
-        const claim = appState.claims[item.id] || { shopperIndex: null, purchased: false };
+        const claim = activeClaims[item.id] || { shopperIndex: null, purchased: false };
         const isClaimed = claim.shopperIndex !== null && claim.shopperIndex !== undefined;
         const isPurchased = Boolean(claim.purchased);
         const claimedName = isClaimed ? appState.shoppers[claim.shopperIndex] : '';
@@ -872,7 +1200,6 @@
           cardBorderBg = 'bg-forest-50/40 border-forest-300';
         }
 
-        // Promo code block or Promo note
         let promoSectionHtml = '';
         if (item.promoCode) {
           promoSectionHtml = `
@@ -900,7 +1227,6 @@
           `;
         }
 
-        // Status ribbon banner
         let statusRibbonHtml = '';
         if (isPurchased) {
           statusRibbonHtml = `
@@ -924,7 +1250,6 @@
               ${statusRibbonHtml}
 
               <div class="p-5">
-                <!-- Category & Savings Badge -->
                 <div class="flex items-center justify-between gap-2 mb-2.5">
                   <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${getCategoryBadgeStyle(item.category)}">
                     ${item.category}
@@ -934,7 +1259,6 @@
                   </span>
                 </div>
 
-                <!-- Product Title & Store -->
                 <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug ${isPurchased ? 'line-through decoration-slate-400 text-slate-600' : ''}">
                   ${item.title}
                 </h3>
@@ -942,21 +1266,17 @@
                   Sold at <strong>${item.store}</strong>
                 </div>
 
-                <!-- Pricing Row -->
                 <div class="mt-3 flex items-baseline gap-2.5">
                   <span class="text-2xl font-extrabold text-forest-950">${formatCurrency(item.salePrice)}</span>
                   <span class="text-sm text-slate-400 line-through">${formatCurrency(item.originalPrice)}</span>
                 </div>
 
-                <!-- Notes -->
                 ${item.note ? `<p class="mt-2 text-xs text-slate-600 leading-relaxed">${item.note}</p>` : ''}
 
-                <!-- Promo Code / Promo Note -->
                 ${promoSectionHtml}
               </div>
             </div>
 
-            <!-- Card Footer: Shop Deal Link & Claim Controls -->
             <div class="px-5 pb-5 pt-3 border-t border-cream-200/80 bg-cream-50/40 space-y-3">
               <a
                 href="${item.url}"
@@ -968,7 +1288,6 @@
               </a>
 
               <div class="flex items-center justify-between gap-2.5 pt-1">
-                <!-- Claimed By Dropdown -->
                 <div class="flex-1">
                   <label for="claim-${item.id}" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">
                     Claimed By
@@ -985,7 +1304,6 @@
                   </select>
                 </div>
 
-                <!-- Purchased Checkbox -->
                 <div class="pt-4">
                   <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border ${isPurchased ? 'bg-forest-100 border-forest-300 text-forest-950' : 'bg-white border-slate-200 text-slate-700'} text-xs sm:text-sm font-semibold cursor-pointer select-none transition">
                     <input
@@ -1006,8 +1324,28 @@
       attachCardListeners();
     }
 
+    function renderHolidayTips() {
+      const activeConfig = getActiveKidConfig();
+      const section = document.getElementById('holidayTipsSection');
+
+      section.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+          <span class="px-2.5 py-1 rounded-lg bg-forest-900 text-gold-100 text-xs font-bold uppercase tracking-wider">Holiday Shopping Tips</span>
+          <h2 class="text-lg font-bold text-forest-950">${activeConfig.name}'s Wishlist Sale Notes &amp; GoWish Reminder</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          ${activeConfig.tips.map((tip, i) => `
+            <div class="bg-white rounded-xl p-4 border ${i === 2 ? 'border-berry-200' : 'border-forest-100'} shadow-2xs">
+              <div class="font-bold ${i === 2 ? 'text-berry-700' : 'text-forest-900'} mb-1">${tip.title}</div>
+              <p class="text-slate-600 leading-relaxed">${tip.body}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
     function attachCardListeners() {
-      // One-click Copy Code buttons
       document.querySelectorAll('.copy-code-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const code = btn.dataset.code;
@@ -1026,21 +1364,21 @@
         });
       });
 
-      // Claimed By dropdowns
       document.querySelectorAll('.claim-select').forEach(select => {
         select.addEventListener('change', (e) => {
           const itemId = e.target.dataset.itemId;
           const val = e.target.value;
+          const activeClaims = getActiveKidClaims();
 
-          if (!appState.claims[itemId]) {
-            appState.claims[itemId] = { shopperIndex: null, purchased: false };
+          if (!activeClaims[itemId]) {
+            activeClaims[itemId] = { shopperIndex: null, purchased: false };
           }
 
           if (val === '') {
-            appState.claims[itemId].shopperIndex = null;
-            appState.claims[itemId].purchased = false;
+            activeClaims[itemId].shopperIndex = null;
+            activeClaims[itemId].purchased = false;
           } else {
-            appState.claims[itemId].shopperIndex = Number(val);
+            activeClaims[itemId].shopperIndex = Number(val);
           }
 
           persistSingleClaim(itemId);
@@ -1048,20 +1386,20 @@
         });
       });
 
-      // Purchased checkboxes
       document.querySelectorAll('.purchased-checkbox').forEach(checkbox => {
         checkbox.addEventListener('change', (e) => {
           const itemId = e.target.dataset.itemId;
           const checked = e.target.checked;
+          const activeClaims = getActiveKidClaims();
 
-          if (!appState.claims[itemId]) {
-            appState.claims[itemId] = { shopperIndex: null, purchased: false };
+          if (!activeClaims[itemId]) {
+            activeClaims[itemId] = { shopperIndex: null, purchased: false };
           }
 
-          appState.claims[itemId].purchased = checked;
+          activeClaims[itemId].purchased = checked;
 
-          if (checked && (appState.claims[itemId].shopperIndex === null || appState.claims[itemId].shopperIndex === undefined)) {
-            appState.claims[itemId].shopperIndex = 0;
+          if (checked && (activeClaims[itemId].shopperIndex === null || activeClaims[itemId].shopperIndex === undefined)) {
+            activeClaims[itemId].shopperIndex = 0;
             showToast(`Marked purchased and assigned to ${appState.shoppers[0]}`);
           }
 
@@ -1072,10 +1410,12 @@
     }
 
     function refreshAll(preserveFocus = false) {
+      renderKidTabs();
       renderShopperSetup(preserveFocus);
       renderSummaryStats();
       renderFilters();
       renderDealsGrid();
+      renderHolidayTips();
     }
 
     // =========================================================================
@@ -1083,47 +1423,54 @@
     // =========================================================================
     document.getElementById('copySummaryBtn').addEventListener('click', () => {
       const lines = [
-        "🎄 Zara's Christmas Wishlist — Claim Summary",
-        "GoWish List: https://gowish.com/s/e4fqku",
+        "🎄 Zara & Leila's Christmas Wishlists — Claim Summary",
+        "Tracker Link: https://maclaren4l.github.io/ZLwishlist/",
         ""
       ];
 
-      let claimedAny = false;
-      appState.shoppers.forEach((shopperName, idx) => {
-        const items = INITIAL_DEALS.filter(item => {
-          const c = appState.claims[item.id];
-          return c && c.shopperIndex === idx;
+      ['zara', 'leila'].forEach(kId => {
+        const kid = KIDS_DATA[kId];
+        const kClaims = appState.claimsByKid[kId] || {};
+        lines.push(`==============================`);
+        lines.push(`${kid.emoji} ${kid.name.toUpperCase()}'S WISHLIST`);
+        lines.push(`==============================`);
+
+        let claimedAny = false;
+        appState.shoppers.forEach((shopperName, idx) => {
+          const items = kid.deals.filter(item => {
+            const c = kClaims[item.id];
+            return c && c.shopperIndex === idx;
+          });
+
+          if (items.length > 0) {
+            claimedAny = true;
+            const subtotal = items.reduce((sum, i) => sum + i.salePrice, 0);
+            lines.push(`👤 ${shopperName} (${items.length} ${items.length === 1 ? 'item' : 'items'} — ${formatCurrency(subtotal)}):`);
+            items.forEach(i => {
+              const status = kClaims[i.id].purchased ? '✅ Purchased' : '🎁 Claimed';
+              lines.push(`   • ${i.title} (${i.store} - ${formatCurrency(i.salePrice)}) [${status}]`);
+            });
+          }
         });
 
-        if (items.length > 0) {
-          claimedAny = true;
-          const subtotal = items.reduce((sum, i) => sum + i.salePrice, 0);
-          lines.push(`👤 ${shopperName} (${items.length} ${items.length === 1 ? 'item' : 'items'} — ${formatCurrency(subtotal)}):`);
-          items.forEach(i => {
-            const status = appState.claims[i.id].purchased ? '✅ Purchased' : '🎁 Claimed';
-            lines.push(`   • ${i.title} (${i.store} - ${formatCurrency(i.salePrice)}) [${status}]`);
-          });
-          lines.push("");
+        if (!claimedAny) {
+          lines.push("No items claimed yet.");
         }
-      });
 
-      if (!claimedAny) {
-        lines.push("No items have been claimed yet.");
+        const unclaimedItems = kid.deals.filter(item => {
+          const c = kClaims[item.id];
+          return !c || c.shopperIndex === null || c.shopperIndex === undefined;
+        });
+
+        lines.push(`✨ Still Unclaimed for ${kid.name} (${unclaimedItems.length}/${kid.deals.length}):`);
+        unclaimedItems.forEach(i => {
+          lines.push(`   • ${i.title} (${i.store} - ${formatCurrency(i.salePrice)})`);
+        });
         lines.push("");
-      }
-
-      const unclaimedItems = INITIAL_DEALS.filter(item => {
-        const c = appState.claims[item.id];
-        return !c || c.shopperIndex === null || c.shopperIndex === undefined;
-      });
-
-      lines.push(`✨ Still Unclaimed (${unclaimedItems.length} of ${INITIAL_DEALS.length}):`);
-      unclaimedItems.forEach(i => {
-        lines.push(`   • ${i.title} (${i.store} - ${formatCurrency(i.salePrice)})`);
       });
 
       copyTextToClipboard(lines.join('\n'));
-      showToast('Claim summary copied! Ready to paste into your group text.');
+      showToast('Full summary for Zara & Leila copied to clipboard!');
     });
 
     document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -1152,11 +1499,12 @@
     });
 
     document.getElementById('confirmResetBtn').addEventListener('click', () => {
-      persistAllClaimsReset();
+      const kidName = getActiveKidConfig().name;
+      persistActiveKidClaimsReset();
       refreshAll();
       resetModal.classList.add('hidden');
       resetModal.classList.remove('flex');
-      showToast('All gift claims have been reset.');
+      showToast(`All gift claims on ${kidName}'s list have been reset.`);
     });
 
     // =========================================================================
