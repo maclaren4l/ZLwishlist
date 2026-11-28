@@ -101,7 +101,7 @@
             Zara &amp; Leila's Christmas Wishlists — Sale Hub
           </h1>
           <p class="text-forest-100/90 text-sm sm:text-base">
-            Switch between Zara and Leila's lists below to shop verified Black Friday deals and claim gifts in real time.
+            Browse every item from Zara &amp; Leila's GoWish lists, filter by verified deals, search live prices in one click, and claim gifts in real time.
           </p>
         </div>
 
@@ -168,12 +168,12 @@
 
           <div class="grid grid-cols-3 gap-2 text-center">
             <div class="bg-white rounded-lg p-2.5 border border-cream-200">
-              <div class="text-xs font-medium text-slate-500">Deals</div>
-              <div id="statTotal" class="text-xl font-bold text-slate-900 mt-0.5">10</div>
+              <div class="text-xs font-medium text-slate-500">Items</div>
+              <div id="statTotal" class="text-xl font-bold text-slate-900 mt-0.5">0</div>
             </div>
             <div class="bg-white rounded-lg p-2.5 border border-cream-200">
               <div class="text-xs font-medium text-forest-700">Unclaimed</div>
-              <div id="statAvailable" class="text-xl font-bold text-forest-800 mt-0.5">10</div>
+              <div id="statAvailable" class="text-xl font-bold text-forest-800 mt-0.5">0</div>
             </div>
             <div class="bg-white rounded-lg p-2.5 border border-cream-200">
               <div class="text-xs font-medium text-berry-600">Claimed</div>
@@ -209,22 +209,31 @@
         </div>
       </div>
 
-      <!-- Row 2: Availability Filter Pills & Search Bar -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Availability:</span>
-          <div class="flex flex-wrap items-center gap-2" id="statusPillsContainer">
-            <!-- Rendered dynamically -->
+      <!-- Row 2: Deal Type, Availability Filter Pills & Search Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Deals:</span>
+            <div class="flex flex-wrap items-center gap-1.5" id="dealTypePillsContainer">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Status:</span>
+            <div class="flex flex-wrap items-center gap-1.5" id="statusPillsContainer">
+              <!-- Rendered dynamically -->
+            </div>
           </div>
         </div>
 
         <!-- Search Input -->
-        <div class="relative w-full md:w-72">
+        <div class="relative w-full lg:w-80">
           <input
             type="text"
             id="searchInput"
-            placeholder="Search items, stores, or codes..."
-            aria-label="Search wishlist deals"
+            placeholder="Search all GoWish items, stores, or codes..."
+            aria-label="Search wishlist items and deals"
             class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 bg-cream-50/70 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-forest-700 transition"
           />
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -242,8 +251,9 @@
 
       <!-- Empty Filter State -->
       <div id="emptyState" class="hidden bg-white rounded-2xl border border-cream-200 p-12 text-center">
-        <p class="text-lg font-semibold text-slate-700">No items match your current category &amp; status filters.</p>
-        <p class="text-sm text-slate-500 mt-1">Try switching the Category or Status filter back to "All".</p>
+        <p class="text-lg font-semibold text-slate-700">No wishlist items match your current filters.</p>
+        <p class="text-sm text-slate-500 mt-1">Try switching the Category, Deals, or Status filter back to "All".</p>
+        <div id="emptyExternalSearch" class="hidden mt-4 flex flex-wrap items-center justify-center gap-2"></div>
         <button id="clearFiltersBtn" class="mt-4 px-4 py-2 rounded-xl bg-forest-900 text-white text-sm font-semibold hover:bg-forest-800 transition cursor-pointer">
           Reset Filters
         </button>
@@ -288,7 +298,7 @@
     const LOCAL_STORAGE_KEY = 'zara_leila_christmas_wishlist_v3';
 
     // =========================================================================
-    // 2. VERIFIED BLACK FRIDAY / HOLIDAY SALE ITEMS FOR ZARA & LEILA
+    // 2. FULL GOWISH WISHLISTS & VERIFIED DEALS FOR ZARA & LEILA
     // =========================================================================
     const KIDS_DATA = {
       zara: {
@@ -299,53 +309,62 @@
         goWishUrl: 'https://gowish.com/s/e4fqku',
         goWishLabel: "Open Zara's GoWish List",
         deals: [
+          // --- Verified Deals (existing IDs preserved for Firebase claims) ---
           {
             id: 'airpods-4-anc',
             title: 'Apple AirPods 4 with Active Noise Cancellation',
             category: 'Tech & Accessories',
-            store: 'Best Buy',
+            store: 'Target',
             salePrice: 149.99,
             originalPrice: 198.76,
             note: 'H2 chip audio & active noise cancellation in an open-ear design',
             promoCode: null,
             promoLabel: null,
-            url: 'https://www.bestbuy.com/site/searchpage.jsp?st=Apple+AirPods+4+Active+Noise+Cancellation'
+            url: 'https://www.target.com/p/apple-airpods-4-wireless-earbuds-with-active-noise-cancellation/-/A-93202958',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/DujvfvXYxTdKqDJe',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/af/79/00/eb/1f/a5/bf/3a/cc/5d/619ba1296ce5ea587788.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'kendra-scott-elisa',
             title: 'Kendra Scott Elisa Necklace in Rose Quartz',
-            category: 'Tech & Accessories',
+            category: 'Handbags & Jewelry',
             store: 'Nordstrom',
             salePrice: 40.20,
             originalPrice: 60.00,
             note: '15-inch gold-plated chain with a 2-inch extender',
             promoCode: null,
             promoLabel: null,
-            url: 'https://www.nordstrom.com/sr?keyword=Kendra+Scott+Elisa+Necklace+Rose+Quartz'
+            url: 'https://www.nordstrom.com/s/kendra-scott-elisa-necklace/5380505',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/P8PT496Jgi491Ucc',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/54/ff/f6/39/07/ae/59/36/ae/2a/7c1ec669fb1d28de5764.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'coach-soft-teri',
-            title: 'Coach Outlet Soft Teri Shoulder Bag',
-            category: 'Handbags',
-            store: 'ShopSimon',
+            title: 'Coach Outlet Soft Teri Shoulder Bag (Chalk, Signature Coated Canvas)',
+            category: 'Handbags & Jewelry',
+            store: 'Coach Outlet',
             salePrice: 199.00,
             originalPrice: 325.00,
             note: 'Includes two detachable straps for shoulder or crossbody wear',
             promoCode: null,
             promoLabel: null,
-            url: 'https://shop.simon.com/search?q=Coach+Outlet+Soft+Teri+Shoulder+Bag'
+            url: 'https://www.coachoutlet.com/products/soft-teri-shoulder-bag/CFQ12.html',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/a8yAjZ2IvtskfWGE',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/1a/aa/71/6e/01/7e/9b/b8/92/68/1ac0abdfdeac2094973d.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'coach-nolita-19',
-            title: 'Coach Outlet Nolita 19',
-            category: 'Handbags',
-            store: 'ShopSimon',
+            title: 'Coach Outlet Nolita 19 Shoulder Bag (Gold/Walnut/Black or Gold/White/Chalk)',
+            category: 'Handbags & Jewelry',
+            store: 'Coach Outlet',
             salePrice: 109.00,
-            originalPrice: 175.00,
-            note: 'Includes two built-in credit card slots inside a compact frame',
+            originalPrice: 185.00,
+            note: 'Includes two built-in credit card slots inside a compact frame (both Chalk & Walnut/Black on GoWish)',
             promoCode: null,
             promoLabel: null,
-            url: 'https://shop.simon.com/search?q=Coach+Outlet+Nolita+19'
+            url: 'https://www.coachoutlet.com/products/nolita-19-in-signature-canvas/CW426.html',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/iPLMfadFRp9Duh31',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/84/a1/ca/a8/cb/fa/c0/b5/a5/3d/84c735712337e87f9df9.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'comfrt-snak-hoodie',
@@ -357,23 +376,27 @@
             note: 'Stacks with Comfrt Black Friday sitewide sale (up to 80% off)',
             promoCode: null,
             promoLabel: '30% off $95+ Black Friday promo',
-            url: 'https://comfrt.com/search?q=Kids+Hoodie'
+            url: 'https://comfrt.com/products/kids-snak-hoodie',
+            goWishUrl: 'https://gowish.com/s/e4fqku',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/bd/94/e8/1b/7f/d9/3c/8a/09/ed/ee97b6b064cc8de8fb55.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'ugg-tasman-ii',
-            title: 'UGG Tasman II Flat Shoes',
+            title: 'UGG Tasman II Slippers (Suede)',
             category: 'Apparel & Footwear',
-            store: 'Cettire',
-            salePrice: 107.99,
-            originalPrice: 199.50,
-            note: 'Qualifies for an extra 10% off your first purchase with code below',
-            promoCode: 'G134081',
-            promoLabel: '10% off first purchase',
-            url: 'https://www.cettire.com/products/ugg-tasman-ii-platform-mules-960542190/cmVhY3Rpb24vcHJvZHVjdDp6ZmNOVEJmbVlpQkNDdjlOaw==?lng=en'
+            store: 'Nordstrom',
+            salePrice: 93.00,
+            originalPrice: 110.00,
+            note: 'US retailer — check Nordstrom, UGG.com, or Journeys for suede Tasman II sizing',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.nordstrom.com/s/uggs-womens-tasman-ii-slipper/7926149',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/7tMdUg5J9gG94th4',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/fc/92/2d/9d/a4/c8/1c/aa/4e/47/61f8300b5d8e44cff5bb.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'adidas-samba-og',
-            title: 'adidas Samba OG Shoes',
+            title: 'adidas Samba OG Shoes (Black/White/Gum, White, or Lucid Pink)',
             category: 'Apparel & Footwear',
             store: "DICK'S Sporting Goods",
             salePrice: 62.97,
@@ -381,43 +404,924 @@
             note: 'Durable leather uppers with classic gum soles for daily wear',
             promoCode: null,
             promoLabel: null,
-            url: 'https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=adidas+Samba+OG'
+            url: 'https://www.dickssportinggoods.com/p/adidas-samba-og-shoes-23adiasmbgwhitblkwmns',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/z1EwuKRX4pDNpRQY',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/80/28/62/35/5d/75/4f/77/0f/e9/91728270b362252e6fb3.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'bio-ionic-twist',
             title: 'Bio Ionic Twist Interchangeable 3-in-1 Curling Iron',
-            category: 'Hair Tools & Skincare',
+            category: 'Hair, Beauty & Skincare',
             store: 'Sephora',
             salePrice: 139.00,
             originalPrice: 199.00,
             note: 'Includes three swappable ceramic barrels and six heat settings',
             promoCode: null,
             promoLabel: null,
-            url: 'https://www.sephora.com/search?keyword=Bio+Ionic+Twist+3-in-1+Curling+Iron'
+            url: 'https://www.sephora.com/product/bio-ionic-twist-interchangeable-3-in-1-curling-iron-P513697',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/hzibBwWbd7L8Vcky',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/9a/99/c2/39/81/41/ca/5e/a4/4a/b6a053d90373398b937f.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'wavytalk-5-in-1',
-            title: 'Wavytalk 5 in 1 Curling Iron Set',
-            category: 'Hair Tools & Skincare',
+            title: 'Wavytalk 5 in 1 Curling Iron Set with Thermal Brush',
+            category: 'Hair, Beauty & Skincare',
             store: 'Wavytalk',
-            salePrice: 52.49,
+            salePrice: 49.00,
             originalPrice: 69.99,
-            note: 'Drops lower with promo code below and includes a thermal blowout brush',
+            note: 'Amazon Prime Exclusive Deal ($49) or Wavytalk site with code WA30',
             promoCode: 'WA30',
-            promoLabel: null,
-            url: 'https://www.wavytalk.com/search?q=5+in+1+Curling+Iron'
+            promoLabel: 'Amazon Prime Deal / Promo Code',
+            url: 'https://wavytalk.com/products/multi-curl-5-in-1-curling-wand-set-for-more-curl-wave-styles',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/1i5KWW62NNPfQjdi',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/78/3b/42/6e/3f/bc/46/99/f3/7b/793081d47ec4ed7f188d.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'medicube-zero-pore',
             title: 'Medicube Zero Pore Pad 2.0 (70ct)',
-            category: 'Hair Tools & Skincare',
-            store: 'Stylevana',
-            salePrice: 14.40,
+            category: 'Hair, Beauty & Skincare',
+            store: 'Target',
+            salePrice: 20.00,
             originalPrice: 31.00,
-            note: 'Lowest price in 30 days with 70 exfoliating pads',
+            note: '70 exfoliating pads — sold directly at Target US and Amazon US',
             promoCode: null,
             promoLabel: null,
-            url: 'https://www.stylevana.com/en_US/catalogsearch/result/?q=Medicube+Zero+Pore+Pad+2.0'
+            url: 'https://www.target.com/p/medicube-zero-pore-pad-korean-skincare-5-46oz-70ct/-/A-95087437',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/dgAp0hwj6dhjvtPz',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/b7/a8/b1/9c/0e/75/be/c9/21/df/b2d8dfe61b0a607a92d5.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          // --- Additional GoWish Sale / Prime Deal Items ---
+          {
+            id: 'zara-teenfon-vanity',
+            title: 'TEENFON Large Vanity Set with LED Mirror & Power Outlet (White)',
+            category: 'Bedroom & Room Decor',
+            store: 'Amazon',
+            salePrice: 155.00,
+            originalPrice: 178.00,
+            note: 'Large white vanity set with LED mirror & built-in power outlet',
+            promoCode: null,
+            promoLabel: '12% Off on GoWish',
+            url: 'https://www.amazon.com/dp/B0F47FKT7K',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/oowhUc5c59hcyNVb',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/e1/a0/5a/35/90/fc/41/ed/89/39/5296c0c22ad9cbb1ebef.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-loveshackfancy-duvet',
+            title: 'LoveShackFancy Sweetheart Printed Duvet Cover + Sham Set (Raspberry Pink)',
+            category: 'Bedroom & Room Decor',
+            store: 'LoveShackFancy',
+            salePrice: 157.00,
+            originalPrice: 225.00,
+            note: 'Raspberry pink printed duvet cover & sham set',
+            promoCode: null,
+            promoLabel: '30% Off Sale',
+            url: 'https://www.loveshackfancy.com/products/sweetheart-printed-duvet-cover-sham-set-raspberry-rose',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/YROkeBvmAR1e9e4F',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/45/bc/08/7b/8e/86/dc/dc/4e/3f/fdbfd6c9a22dedcb3835.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-dae-taming-wand',
+            title: 'DAE Cactus Fruit 3-in-1 Styling Cream & Taming Wand',
+            category: 'Hair, Beauty & Skincare',
+            store: 'Sephora',
+            salePrice: 16.00,
+            originalPrice: 20.00,
+            note: 'Styling cream + taming wand duo',
+            promoCode: null,
+            promoLabel: '20% Off Sale',
+            url: 'https://www.sephora.com/product/dae-cactus-fruit-3-in-1-styling-cream-with-taming-wand-P512145',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/IiV4i44XrCELSg6t',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/2e/0b/77/bc/9d/a7/5d/f2/b1/b6/c1f99a0981256e08f600.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-gold-hoop-earrings-42pk',
+            title: '42 Pairs Gold Hoop Earrings Set (Hypoallergenic Multipack)',
+            category: 'Handbags & Jewelry',
+            store: 'Amazon',
+            salePrice: 16.00,
+            originalPrice: null,
+            note: 'Small to chunky gold hoops multipack',
+            promoCode: null,
+            promoLabel: 'Amazon Prime Exclusive Deal',
+            url: 'https://www.amazon.com/dp/B0C2Z4BFZN',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/3yJvgDAKRSaU5sHf',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/25/5c/53/78/39/dc/99/00/0f/72/4a21337123ba2b2856d2.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-zefy-rhinestone-kit',
+            title: 'Zefy 50,000 Pcs 3mm Resin Jelly Rhinestones Bedazzling Kit (40 Colors)',
+            category: 'Plushies, Crafts & Fun',
+            store: 'Amazon',
+            salePrice: 9.00,
+            originalPrice: null,
+            note: 'Includes 3 pcs B7000 glue for clothing, shoes, nails & crafts',
+            promoCode: null,
+            promoLabel: 'Amazon Prime Exclusive Deal',
+            url: 'https://www.amazon.com/dp/B0FXGPQ4P1',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/nk03966Wx0JQQvzR',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/b0/b3/ba/11/df/d0/3f/3d/49/07/c9d76a631224f920e3f9.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-nicpro-stationery-set',
+            title: 'Nicpro Aesthetic School Supplies Stationery Set with Pen Case (39 Pcs, Green)',
+            category: 'Plushies, Crafts & Fun',
+            store: 'Amazon',
+            salePrice: 20.00,
+            originalPrice: null,
+            note: '12 highlighters, 5 gel pens, 6 mechanical pencils & pen case',
+            promoCode: null,
+            promoLabel: 'Amazon Prime Exclusive Deal',
+            url: 'https://www.amazon.com/dp/B0BTPGFTYD',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/vWWo8IdIy9A03X1M',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/2f/85/d9/f7/60/6e/6a/96/60/46/1cca2435ba82b0f2e49e.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-jodsone-gel-nail-kit',
+            title: 'JODSONE 70 Pcs Gel Nail Polish Kit with UV Light (32 Colors)',
+            category: 'Hair, Beauty & Skincare',
+            store: 'Amazon',
+            salePrice: 23.00,
+            originalPrice: null,
+            note: '32 gel polish colors, UV light & soak-off manicure tools',
+            promoCode: null,
+            promoLabel: 'Amazon Prime Exclusive Deal',
+            url: 'https://www.amazon.com/dp/B097BSKN9P',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/NmVdK6GMiP3id41R',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/3c/54/24/71/18/74/01/df/88/ce/8c649ed8bffec8e6aef3.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          // --- Full GoWish Wishlist Items ---
+          {
+            id: 'zara-lululemon-wristlet',
+            title: 'lululemon Dual Pouch Wristlet (Downtown Tan/Vapor/Silver)',
+            category: 'Handbags & Jewelry',
+            store: 'lululemon',
+            salePrice: 48.00,
+            originalPrice: null,
+            note: 'One size — check lululemon Black Friday sale (was $24 on doorbuster)',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://shop.lululemon.com/p/bags/Dual-Pouch-Wristlet/_/prod10930207',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/VHDRz5gKiJ0Npc1Z',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/36/b0/21/3a/3c/b1/f9/57/56/85/4cacd1cd90917bde39d2.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-coach-teri-mini',
+            title: 'COACH Teri Mini Shoulder / Crossbody Bag (Canvas)',
+            category: 'Handbags & Jewelry',
+            store: 'Coach Outlet',
+            salePrice: 179.00,
+            originalPrice: null,
+            note: 'Compact canvas Teri Mini shoulder/crossbody bag',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.coachoutlet.com/products/teri-mini-crossbody-bag-in-signature-canvas/CW323.html',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/z6WxJMkQzVmgG982',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/04/ed/12/d1/2b/39/8c/fa/cb/8a/b38c8f6abf2a9f6feca5.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-emi-jay-brush',
+            title: 'Emi Jay Mini Boar Bristle Hairbrush (Blue Sugar)',
+            category: 'Hair, Beauty & Skincare',
+            store: 'Emi Jay',
+            salePrice: 48.00,
+            originalPrice: null,
+            note: 'Blue Sugar, Mini size',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.emijay.com/products/mini-boar-bristle-brush-in-blue-sugar',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/JzKvAXKaHsful7VY',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/59/9b/1d/84/e4/ad/a3/72/85/d4/d0f909836f641faf6abb.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-summer-fridays-duo',
+            title: 'Summer Fridays Sweet Pink Duo Lip Butter Balm Gift Set (2 pcs)',
+            category: 'Hair, Beauty & Skincare',
+            store: 'Sephora',
+            salePrice: 38.00,
+            originalPrice: null,
+            note: '2024 Edition, 2 pcs',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.sephora.com/product/summer-fridays-sweet-pink-duo-P515286',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/Ja33dyiCIOwhq4W2',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/ed/1d/e9/3c/7f/f6/19/40/75/1e/6055497f0591955b3298.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-dae-styling-cream',
+            title: 'DAE Cactus Fruit 3-in-1 Styling Cream (5oz)',
+            category: 'Hair, Beauty & Skincare',
+            store: 'Sephora',
+            salePrice: 9.00,
+            originalPrice: null,
+            note: '5oz styling cream',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.sephora.com/product/dae-cactus-fruit-3-in-1-styling-cream-p481355',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/ZmPHeH28259smy1u',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/5a/5f/e5/c2/0f/c7/d5/88/82/44/f647cd7d632941fa298f.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-ion-curling-iron',
+            title: 'Ion Magnesium Curling Iron (1 in)',
+            category: 'Hair, Beauty & Skincare',
+            store: 'Sally Beauty',
+            salePrice: 47.00,
+            originalPrice: null,
+            note: '1-inch barrel',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.sallybeauty.com/hair-care/shop-by-brand/ion/ion-magnesium-curling-iron/SBS-301170.html',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/EnVRhS83ISqufBVi',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/90/a6/a2/f2/e2/6d/14/48/ae/56/64fac15f59bf76053ea7.png?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-tarte-mascara',
+            title: 'tarte Tartelette Tubing Mascara (0.27 fl oz)',
+            category: 'Hair, Beauty & Skincare',
+            store: 'Amazon',
+            salePrice: 28.00,
+            originalPrice: null,
+            note: 'Curling, lengthening & volumizing tubing mascara',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/dp/B0BB6B581W',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/HA5ksAFOjinKiq6K',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/38/36/8b/50/6b/9e/49/27/c3/d2/5d6261194149edbcf72b.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-eos-body-butter',
+            title: 'eos Cashmere Whipped Oil Body Butter (Vanilla Cashmere, 12oz)',
+            category: 'Hair, Beauty & Skincare',
+            store: 'Target',
+            salePrice: 12.00,
+            originalPrice: null,
+            note: 'Vanilla Cashmere scent, 12oz jar',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.target.com/p/-/A-92148723',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/uPCKNLRhXYkmi7Sq',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/51/93/bd/a3/9b/68/2f/99/8d/d3/cae64d8f82bf3901f4f9.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-rhode-lip-tint',
+            title: 'rhode Peptide Lip Tint (Ribbon, 10ml)',
+            category: 'Hair, Beauty & Skincare',
+            store: 'rhode',
+            salePrice: 20.00,
+            originalPrice: null,
+            note: 'Shade: Ribbon, 10ml',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.rhodeskin.com/products/peptide-lip-tint-ribbon',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/aVdPrLgLL7LmaPKy',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/d1/1f/ac/95/8a/f1/52/eb/5b/57/3188a50b78e43390b067.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-medicube-pdrn-mask',
+            title: 'medicube PDRN Pink Collagen Jelly Gel Mask (4 pcs)',
+            category: 'Hair, Beauty & Skincare',
+            store: 'Amazon',
+            salePrice: 13.00,
+            originalPrice: null,
+            note: '4-pack collagen gel masks',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/dp/B0DGTMR754',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/aER9LsLo9DbuCcTM',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/cd/b6/a9/fd/86/05/db/a8/7b/07/fb5e9f9cfa4fa75ce911.png?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-artclass-polka-sweats',
+            title: 'art class™ Barrel Leg Fleece Polka Dot Sweatpants (Navy Blue)',
+            category: 'Apparel & Footwear',
+            store: 'Target',
+            salePrice: 20.00,
+            originalPrice: null,
+            note: 'Navy Blue, Back in stock on GoWish',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.target.com/s?searchTerm=art+class+Barrel+Leg+Fleece+Polka+Dot+Sweatpants',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/fzcqpTTzCZcBZtXx',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/ed/99/76/2b/5b/22/18/c1/99/f2/53664464c714a4146865.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-artclass-star-sweats-pink',
+            title: 'art class™ Barrel Leg Star Applique Fleece Sweatpants (Pink)',
+            category: 'Apparel & Footwear',
+            store: 'Target',
+            salePrice: 12.00,
+            originalPrice: null,
+            note: 'Pink star applique',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.target.com/p/girls-barrel-leg-fleece-sweatpants-art-class/-/A-1010270835',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/CxQjX9n3o5EwQxOV',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/9d/00/1c/83/46/91/4b/39/87/03/630836bb2013c07e6aec.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-artclass-star-sweats-gray',
+            title: 'art class™ Barrel Leg Star Applique Fleece Sweatpants (Gray)',
+            category: 'Apparel & Footwear',
+            store: 'Target',
+            salePrice: 12.00,
+            originalPrice: null,
+            note: 'Gray star applique',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.target.com/p/girls-barrel-leg-fleece-sweatpants-art-class/-/A-95290710',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/4x3sFcR4CG8wAXvE',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/20/97/b8/3d/c8/8d/f9/56/14/36/81b6d94c419671543869.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-artclass-sweats-charcoal',
+            title: 'art class™ Barrel Leg Fleece Sweatpants (Charcoal Gray)',
+            category: 'Apparel & Footwear',
+            store: 'Target',
+            salePrice: 12.00,
+            originalPrice: null,
+            note: 'Charcoal Gray, Back in stock on GoWish',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.target.com/p/girls-barrel-leg-fleece-sweatpants-art-class/-/A-95298051',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/fdDHPVch7XNDdcsg',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/2f/f1/f4/f6/bb/65/d9/ac/3d/cb/91a2e9dc2c46287ae590.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-levis-superlow-jeans',
+            title: "Levi's Superlow Loose Jeans (So Fundamental Black, Cotton)",
+            category: 'Apparel & Footwear',
+            store: 'PacSun',
+            salePrice: 46.00,
+            originalPrice: null,
+            note: 'So Fundamental Black, Cotton',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.pacsun.com/levis/womens-superlow-loose-jeans---so-fundamental-0860115090006.html',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/6Bwp92AJveSlw73G',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/06/d5/c4/44/77/87/80/48/12/a4/446fc2ca198c79b1eccf.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-pacsun-casey-jeans',
+            title: 'Pacsun Casey Low Rise Baggy Jeans (Dark Indigo Wash)',
+            category: 'Apparel & Footwear',
+            store: 'PacSun',
+            salePrice: 59.00,
+            originalPrice: null,
+            note: 'Dark Indigo Wash',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.pacsun.com/pacsun/casey-low-rise-baggy-jeans-dark-indigo-0860604890072.html',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/5CG9a4X1r25DYxk9',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/48/c0/3f/e3/b3/b3/a0/58/80/6d/bb3530faaadfa96bd1e6.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-adidas-samba-jane-pink',
+            title: 'adidas Samba Jane Sneakers (Pink, Leather)',
+            category: 'Apparel & Footwear',
+            store: 'adidas US',
+            salePrice: 39.00,
+            originalPrice: null,
+            note: 'Pink leather Samba Jane',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.adidas.com/us/samba-jane-shoes/HQ7708.html',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/IKf0ajpmufNX3AlT',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/62/11/da/4d/70/5d/4e/ca/22/48/ad9ef64b5df8b63fd632.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-adidas-samba-jane-black',
+            title: 'adidas Samba Jane Sneakers (Core Black / Footwear White)',
+            category: 'Apparel & Footwear',
+            store: 'adidas US',
+            salePrice: 65.00,
+            originalPrice: null,
+            note: 'Core Black / Footwear White',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.adidas.com/us/samba-jane-shoes/IH9207.html',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/oFjkuOSpZLTzl9Wm',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/73/3a/f0/f1/7d/86/48/0b/71/49/34141dd58d91ce6e5f0b.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-adidas-samba-jane-sky',
+            title: 'adidas Samba Jane Athletic Shoe (Cloud White / Clear Sky / Gum)',
+            category: 'Apparel & Footwear',
+            store: 'adidas US',
+            salePrice: 79.00,
+            originalPrice: null,
+            note: 'Cloud White / Clear Sky / Gum',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.adidas.com/us/samba-jane-shoes/JQ9305.html',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/mguiwyd4f5pUdyMq',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/80/c1/09/32/e6/0a/02/78/87/b0/8981b83e9571b9efaf1d.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-adidas-samba-og-pink',
+            title: 'adidas Samba OG Sneakers (Cloud White / Lucid Pink)',
+            category: 'Apparel & Footwear',
+            store: 'Hibbett',
+            salePrice: 84.00,
+            originalPrice: null,
+            note: 'Cloud White / Lucid Pink, Calfskin',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.hibbett.com/adidas-originals-samba-cloud-white-lucid-pink-wonder-white-womens-shoe/G2900.html',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/VqvgikXDPUgbK9xf',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/4c/8a/36/c1/94/67/d0/ad/b6/05/b2e58e96e9f342a75d20.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-adidas-adilette-slides',
+            title: 'adidas Adilette Shower Slides (Black)',
+            category: 'Apparel & Footwear',
+            store: 'adidas US',
+            salePrice: 16.00,
+            originalPrice: null,
+            note: 'Black shower slides',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.adidas.com/us/adilette-shower-slides/GZ5922.html',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/Ts1ahHDPEVPfxS84',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/76/9f/e8/95/43/d2/bc/19/a6/f7/2cbd8374cf50f2559b52.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-pj-salvage-robe',
+            title: 'P.J. Salvage Luxe Plush Solid Robe (Ballet Pink, Fleece)',
+            category: 'Apparel & Footwear',
+            store: 'P.J. Salvage',
+            salePrice: 64.00,
+            originalPrice: null,
+            note: 'Ballet Pink plush fleece robe',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.pjsalvage.com/products/luxe-plush-ballet-pink-robe-r7lpr',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/FWJ3lA6caxY37XIG',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/18/6a/ec/5e/48/1b/b0/67/e5/9e/997dc0f5b37c8d3f6309.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-auden-pajama-set',
+            title: 'Auden Cloud Knit Pajama Set (Cream Mistletoe)',
+            category: 'Apparel & Footwear',
+            store: 'Target',
+            salePrice: 21.00,
+            originalPrice: null,
+            note: 'Cream Mistletoe cloud knit pajamas',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.target.com/p/-/A-95286904',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/XabEE9x5GXsM1Gwc',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/92/38/2c/48/67/39/bb/a9/4d/a9/1937db81ac9640e28f9d.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-princess-polly-danza-top',
+            title: 'Princess Polly Danza Top (Pink, US 0)',
+            category: 'Apparel & Footwear',
+            store: 'Princess Polly US',
+            salePrice: 45.00,
+            originalPrice: null,
+            note: 'Size US 0, Pink',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://us.princesspolly.com/products/danza-top-pink',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/hSPuWHr9fVYrzls8',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/54/5a/a3/9f/ed/ef/e4/f0/0a/d7/0551814a10b5faf7b954.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-pink-palm-puffer',
+            title: 'Pink Palm Puff — Pink Palm Puffer (Marshmallow)',
+            category: 'Apparel & Footwear',
+            store: 'Pink Palm Puff',
+            salePrice: 289.00,
+            originalPrice: null,
+            note: 'Color: Marshmallow',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://pinkpalmpuff.com/products/pink-palm-puffer-marshmallow',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/uJGUNVaK3zDbFCuB',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/de/0f/92/18/f8/6c/b8/1e/79/25/f9ec0f1531bf6a9bf921.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-comfrt-tranquil-hoodie',
+            title: 'Comfrt Tranquil Hoodie (Cream White)',
+            category: 'Apparel & Footwear',
+            store: 'Comfrt',
+            salePrice: 39.00,
+            originalPrice: null,
+            note: 'Cream White — stacks with Comfrt extra 30% off $95+ promo',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://comfrt.com/products/tranquil-hoodie',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/Rwx8y5NmxSj9zuAd',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/d2/72/01/28/23/23/85/c3/97/1d/30387a7f534e3b644eb4.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-comfrt-pastel-lavender',
+            title: 'Comfrt Pastel Kids Hoodie (Lavender, CloudTouch Heavyweight Fleece)',
+            category: 'Apparel & Footwear',
+            store: 'Comfrt',
+            salePrice: 25.00,
+            originalPrice: null,
+            note: 'Kids, Lavender — stacks with Comfrt $95+ promo',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://comfrt.com/products/pastel-kids-hoodie',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/I0fyG8G1HsMy2OgI',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/bd/94/e8/1b/7f/d9/3c/8a/09/ed/ee97b6b064cc8de8fb55.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-comfrt-minimalist-leopard',
+            title: 'Comfrt Minimalist Kids Hoodie (Desert Leopard)',
+            category: 'Apparel & Footwear',
+            store: 'Comfrt',
+            salePrice: 25.00,
+            originalPrice: null,
+            note: 'Kids, Desert Leopard — stacks with Comfrt $95+ promo',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://comfrt.com/products/minimalist-kids-hoodie',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/gRTNQDeeDpZs8IxZ',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/4b/88/fe/3c/dc/e2/e6/21/48/54/eaa025cb638af394ba1b.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-comfrt-explorer-shell',
+            title: 'Comfrt Explorer Kids Travel Hoodie (Shell, CloudTouch Fleece)',
+            category: 'Apparel & Footwear',
+            store: 'Comfrt',
+            salePrice: 35.00,
+            originalPrice: null,
+            note: 'Kids, Shell — already marked Reserved on GoWish',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://comfrt.com/products/explorer-kids-travel-hoodie',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/qZMgSIt8oWP4egt0',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/e5/a6/0d/98/1d/91/ba/e6/e3/9a/c38695d61071bef9a7ac.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85',
+            goWishReserved: true
+          },
+          {
+            id: 'zara-comfrt-pastel-bubblegum',
+            title: 'Comfrt Pastel Kids Hoodie (Bubblegum Pink)',
+            category: 'Apparel & Footwear',
+            store: 'Comfrt',
+            salePrice: 25.00,
+            originalPrice: null,
+            note: 'Kids, Pastel Edition, Bubblegum Pink — already marked Reserved on GoWish',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://comfrt.com/products/pastel-kids-hoodie',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/7OoUbduYBkjKHf5c',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/bd/94/e8/1b/7f/d9/3c/8a/09/ed/ee97b6b064cc8de8fb55.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85',
+            goWishReserved: true
+          },
+          {
+            id: 'zara-comfrt-dots-sweatpants',
+            title: 'Comfrt Minimalist Straight Leg Sweatpants (White/Black Dots)',
+            category: 'Apparel & Footwear',
+            store: 'Comfrt',
+            salePrice: 35.00,
+            originalPrice: null,
+            note: 'White/Black Dots — already marked Reserved on GoWish',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://comfrt.com/products/minimalist-straight-leg-sweatpants',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/1nEqDiVWfMozLQZl',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/2a/15/14/4f/89/6a/f0/f5/93/75/0c3a7e9d17cb61ba5d88.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85',
+            goWishReserved: true
+          },
+          {
+            id: 'zara-comfrt-lavender-med',
+            title: 'Comfrt Blanket / Set — Lavender (Medium)',
+            category: 'Bedroom & Room Decor',
+            store: 'Comfrt',
+            salePrice: 99.00,
+            originalPrice: null,
+            note: 'Color: Lavender, Size: Medium',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://comfrt.com/products/dreamer-blanket',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/Z105d4OumSvFgGT0',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/95/28/4d/62/bb/ea/13/56/17/c1/a94f2314c0c7bfe0bdd2.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-comfrt-red-velvet-med',
+            title: 'Comfrt Blanket / Set — Red Velvet (Medium)',
+            category: 'Bedroom & Room Decor',
+            store: 'Comfrt',
+            salePrice: 99.00,
+            originalPrice: null,
+            note: 'Color: Red Velvet, Size: Medium',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://comfrt.com/products/dreamer-blanket',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/216COv8I5hkh6Sic',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/ff/f6/99/99/d8/de/c7/81/3d/0e/51268aa3e6c9cb14c447.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-comfrt-frost-large',
+            title: 'Comfrt Blanket / Set — Frost (Large)',
+            category: 'Bedroom & Room Decor',
+            store: 'Comfrt',
+            salePrice: 129.00,
+            originalPrice: null,
+            note: 'Color: Frost, Size: Large',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://comfrt.com/products/weighted-dreamer-blanket',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/z6EWHssZxQBltKA4',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/f7/00/db/9d/52/1f/05/70/49/84/11ca85365d8408dea25b.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-coolhut-vanity-chair',
+            title: 'Coolhut Adjustable Swivel Vanity Chair (Beige, Velvet)',
+            category: 'Bedroom & Room Decor',
+            store: 'Walmart',
+            salePrice: 89.00,
+            originalPrice: null,
+            note: 'Beige velvet swivel vanity chair',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.walmart.com/ip/COOLHUT-Beige-Vanity-Chair-Swivel-Makeup-Chair-with-Golden-Base-Adjustable-Heigh-Home-Office-Desk-Chairs-Modern-Makeup-Velvet-Vanity-Chairs-for-Bedroom/5402927282',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/1hmo9DUuSTdcJBoR',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/63/ba/e6/e4/20/c5/45/be/db/85/f275af8e634df1c9d5c1.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-kcc-vanity-chair',
+            title: 'KCC Upholstered Velvet Vanity Chair (Cream)',
+            category: 'Bedroom & Room Decor',
+            store: 'Amazon',
+            salePrice: 87.00,
+            originalPrice: null,
+            note: 'Cream velvet upholstered vanity chair',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/dp/B09KRL35YQ',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/mdndIiCHpZOQQqHn',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/42/3a/a3/da/db/17/f4/04/34/ff/24c366a667a07aee212a.png?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-livelyglow-vanity-white',
+            title: 'LIVELYGLOW Vanity Desk (White)',
+            category: 'Bedroom & Room Decor',
+            store: 'Amazon',
+            salePrice: 169.00,
+            originalPrice: null,
+            note: 'White vanity desk',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/dp/B0GMPQVMF3',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/lmFNhPb40BWzCyZk',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/6b/d1/29/51/ef/a0/61/46/d6/53/8ca97564fea6857a118d.png?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-livelyglow-vanity-87cm',
+            title: 'LIVELYGLOW Vanity Table (White, 87cm)',
+            category: 'Bedroom & Room Decor',
+            store: 'Walmart',
+            salePrice: 125.00,
+            originalPrice: null,
+            note: 'White, 87cm compact vanity table',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.walmart.com/ip/LIVELYGLOW-White-Makeup-Vanity-Desk-with-Charging-Station-4-Drawers/5333104523',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/ZQNX5gkb9KbB4rwO',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/9e/93/9d/f9/79/d8/a5/08/4c/7c/387fbf746443313d57e3.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-fardes-room-decor',
+            title: 'Fardes Preppy Room Decor Pink Wall Prints',
+            category: 'Bedroom & Room Decor',
+            store: 'Amazon',
+            salePrice: 9.00,
+            originalPrice: null,
+            note: 'Pink preppy wall decor pictures',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://amazon.com/dp/B0D25V6JWS',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/AYA499ox6eubUUss',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/47/af/83/47/f5/26/77/c7/34/ea/a48207f74565b6d9be60.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-anakz-drpepper-candle',
+            title: 'Anakz Doctor Pepper Candle (Soy Wax)',
+            category: 'Bedroom & Room Decor',
+            store: 'Amazon',
+            salePrice: 20.00,
+            originalPrice: null,
+            note: 'Soy wax novelty candle',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/dp/B0CQ2746WY',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/MSdZVplMBpYOOhC9',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/4b/c6/6a/59/f6/cf/62/7f/03/70/34c374b5d17730ad9e48.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-lola-blanket-xl-pink',
+            title: 'Lola Blankets The Lola XL Weighted Faux Fur Blanket (Lola Pink)',
+            category: 'Bedroom & Room Decor',
+            store: 'Lola Blankets',
+            salePrice: 475.00,
+            originalPrice: null,
+            note: 'XL size, Lola Pink faux fur',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://lolablankets.com/products/lola-pink-weighted-blanket',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/ehUaSkffqt1dIWfn',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/92/c7/06/8f/03/20/c1/9f/50/eb/3e7f138d07dfd7de5561.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-lola-blanket-white',
+            title: 'Lola Blankets Creamy Cloud Blanket (White)',
+            category: 'Bedroom & Room Decor',
+            store: 'Lola Blankets',
+            salePrice: 425.00,
+            originalPrice: null,
+            note: 'White Creamy Cloud blanket',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://lolablankets.com/products/creamy-cloud',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/icdxTXValph6NRPq',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/dc/da/cc/66/b1/2d/fb/04/b2/31/bdaa35725c3f8d61cd38.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-girly-bedding-queen',
+            title: 'Girly Bedding Set (Pinky, Queen, 4 pcs)',
+            category: 'Bedroom & Room Decor',
+            store: 'Walmart',
+            salePrice: 65.00,
+            originalPrice: null,
+            note: 'Pinky, Queen size, 4-piece set',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.walmart.com/ip/Girly-Queen-Sheet-Set-4-Piece-Bedding-Set-with-Duvet-Cover-and-Pillowcases-Comfortable-Material-for-Cozy-Bedrooms/1344400262',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/sXYMCqX2bSlAq6ry',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/4d/93/57/83/bb/5d/bf/7f/05/ad/2314479524d8e5364ce3.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-fmbmuo-bedding-set',
+            title: 'Fmbmuo Cotton Bedding Set (Multicolor, 4 pcs)',
+            category: 'Bedroom & Room Decor',
+            store: 'Amazon',
+            salePrice: 44.00,
+            originalPrice: null,
+            note: 'Multicolor cotton, 4-piece set',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/s?k=Fmbmuo+Bedding+Set+Multicolor+Cotton',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/e6zPO47POIHD1ecU',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/bc/14/f0/73/1c/f7/5a/92/07/d3/e10e0fb7d79340c47df6.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-szpsgc-keyboard-case',
+            title: 'SZPSGC 10.2-inch iPad Keyboard Case (Blue)',
+            category: 'Tech & Accessories',
+            store: 'Amazon',
+            salePrice: 19.00,
+            originalPrice: null,
+            note: 'Blue, 10.2-inch iPad keyboard case',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/s?k=SZPSGC+iPad+10.2+Keyboard+Case+Blue',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/KFOAVG9nsddhTw5Q',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/36/4d/09/be/d5/e3/e7/2d/d8/41/1d24bac7a536b9e5e137.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-fintie-slimshell-case',
+            title: 'Fintie SlimShell Case (White/Black Polka Dot)',
+            category: 'Tech & Accessories',
+            store: 'Amazon',
+            salePrice: 15.00,
+            originalPrice: null,
+            note: 'White/Black Polka Dot protective case',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/s?k=Fintie+SlimShell+Case+Polka+Dot',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/wTmSPE6hEFv4N68w',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/a9/0e/66/ae/73/ec/1c/0c/dd/aa/5112696f614a9b09bd04.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-rhode-lip-case',
+            title: 'rhode Lip Case for iPhone 13 Pro (Gray, Silicone)',
+            category: 'Tech & Accessories',
+            store: 'rhode',
+            salePrice: 38.00,
+            originalPrice: null,
+            note: 'iPhone 13 Pro, Gray silicone lip tint holder case',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.rhodeskin.com/products/lip-case',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/oiRWiKn9IwMs4gnh',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/b4/42/ea/c5/d1/f2/c3/13/e1/fd/64f69df7d3e9b7a6796f.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-iphone-14-plus',
+            title: 'Apple iPhone 14 Plus Smartphone (Midnight, 128GB)',
+            category: 'Tech & Accessories',
+            store: 'Best Buy',
+            salePrice: 312.00,
+            originalPrice: null,
+            note: 'Midnight, 128GB (refurbished / GoWish price)',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.bestbuy.com/site/apple-iphone-14-plus-128gb-unlocked-midnight/6507549.p',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/zVx4rMCTEy8AqcG9',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/81/08/d0/de/fa/ab/44/0d/7b/4f/fe87f4bef7e0fc4078f4.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-iphone-18-pro-max',
+            title: 'Apple iPhone 18 Pro Max (Bordeaux, 1TB)',
+            category: 'Tech & Accessories',
+            store: 'Best Buy',
+            salePrice: 51.00,
+            originalPrice: null,
+            note: 'Listed on GoWish at $51 (likely case/placeholder listing — check GoWish card)',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.bestbuy.com/site/apple-iphone-18-pro-max-1tb-burgundy-att/6594218.p',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/m5ZpL8pAadRrBArj',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/d8/51/45/ec/6e/9f/2a/74/a7/a6/d793b62fd6e62cfd25c1.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-jellycat-pickle',
+            title: 'Jellycat Amuseable Pickle Plush (Green)',
+            category: 'Plushies, Crafts & Fun',
+            store: 'Nordstrom',
+            salePrice: 28.00,
+            originalPrice: null,
+            note: 'Green polyester plush',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.nordstrom.com/s/jellycat-amuseables-pickle/7666245',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/HU93nsR8LzHHQ2Nf',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/c4/0b/30/1f/22/f3/d1/aa/12/a3/ee71a49a7a6790399472.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-jellycat-bartholomew-alpine',
+            title: "Jellycat Bartholomew Bear 'Alpine'",
+            category: 'Plushies, Crafts & Fun',
+            store: 'Jellycat',
+            salePrice: 85.00,
+            originalPrice: null,
+            note: 'Alpine edition Bartholomew Bear',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://us.jellycat.com/bartholomew-bear-alpine/',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/CzGmbyTGuxogM63h',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/b3/c5/bd/b1/3b/f4/2f/97/68/6c/aadaab0feb06e50b7f47.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-jellycat-bartholomew-bathrobe',
+            title: "Jellycat Bartholomew Bear 'Bathrobe'",
+            category: 'Plushies, Crafts & Fun',
+            store: 'Nordstrom',
+            salePrice: 50.00,
+            originalPrice: null,
+            note: 'Bathrobe edition Bartholomew Bear',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.nordstrom.com/s/jellycat-bartholomew-bear-bathrobe/7838321',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/TDnFJOWE5hKkUvx4',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/97/32/a4/cd/36/77/e3/54/67/d6/b061330f0d4de63ebe0b.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-crunchy-squishy-box',
+            title: 'Crunchy Squishy Mystery Box Stress Balls (6 pcs)',
+            category: 'Plushies, Crafts & Fun',
+            store: 'Amazon',
+            salePrice: 13.00,
+            originalPrice: null,
+            note: '6-pack foam stress balls',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/dp/B0HJ2HD173',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/2kmTv4XhCwiJ9MGE',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/55/30/97/bb/f5/80/55/05/a7/a3/436e1b633420f26e1ec4.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-sunny-days-peach',
+            title: 'Sunny Days Squeezy Peach',
+            category: 'Plushies, Crafts & Fun',
+            store: 'Target',
+            salePrice: 5.00,
+            originalPrice: null,
+            note: 'Stocking stuffer squishy toy',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.target.com/p/sunny-days-squeezy-peach/-/A-90146059',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/QTH6fYnc4F9l9y8X',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/36/c1/57/c6/53/1c/03/0e/11/0e/0711d81de2ae0e1025d2.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'zara-ben-jerrys-cookie-dough',
+            title: "Ben & Jerry's Frozen Chocolate Chip Cookie Dough Bites (8oz)",
+            category: 'Plushies, Crafts & Fun',
+            store: 'Target',
+            salePrice: 0,
+            originalPrice: null,
+            note: '8oz bag (in-store grocery price varies)',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.target.com/p/ben-jerry-s-frozen-chocolate-chip-cookie-dough-bites-8oz/-/A-54562547',
+            goWishUrl: 'https://gowish.com/wishlists/LKpnfPNZJoC1z0mc/wish/hQ0RiAZR9bLl4FHl',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/89/ab/8c/95/03/c5/4b/37/67/ff/1be0c2a0dcde7999573a.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           }
         ],
         tips: [
@@ -426,12 +1330,12 @@
             body: 'Comfrt is running <strong>up to 80% off sitewide</strong> for Black Friday, plus an extra <strong>30% off orders over $95</strong>—great if one shopper bundles multiple Comfrt items from Zara\'s list.'
           },
           {
-            title: '2. Tarte & Medicube Skincare',
-            body: 'Check <strong>Ulta Beauty\'s holiday event</strong> for up to <strong>50% off</strong> select beauty and skincare brands alongside the Stylevana deal above.'
+            title: '2. 1-Click Live Deal Search on Every Card',
+            body: 'Not on sale yet? Tap <strong>Google Shopping</strong> or <strong>Amazon</strong> on any card to search live prices for that exact GoWish item right away.'
           },
           {
             title: '3. Sync with GoWish to Block Duplicates',
-            body: 'After selecting your name on a card here, tap <a href="https://gowish.com/s/e4fqku" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-forest-800 hover:text-forest-950">Open Zara\'s GoWish List ↗</a> and click <strong>"Reserve wish"</strong> on that item so anyone checking GoWish sees it\'s taken.'
+            body: 'After selecting your name on a card here, tap <strong>GoWish ↗</strong> on the card (or <a href="https://gowish.com/s/e4fqku" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-forest-800 hover:text-forest-950">Open Zara\'s GoWish List ↗</a>) and click <strong>"Reserve wish"</strong> so anyone checking GoWish sees it\'s taken.'
           }
         ]
       },
@@ -440,9 +1344,10 @@
         name: 'Leila',
         tabLabel: "Leila's Wishlist",
         emoji: '🎁',
-        goWishUrl: 'https://gowish.com/',
-        goWishLabel: 'Open GoWish App / Site',
+        goWishUrl: 'https://gowish.com/s/e4mv5n',
+        goWishLabel: "Open Leila's GoWish List",
         deals: [
+          // --- Verified Deals (existing IDs preserved for Firebase claims) ---
           {
             id: 'leila-lululemon-wristlet',
             title: 'Dual Pouch Wristlet (Downtown Tan/Vapor/Silver)',
@@ -453,7 +1358,9 @@
             note: '50% off during lululemon Black Friday sale — detachable dual zip pouches',
             promoCode: null,
             promoLabel: '50% Off Black Friday Doorbuster',
-            url: 'https://shop.lululemon.com/search?Ntt=Dual+Pouch+Wristlet'
+            url: 'https://shop.lululemon.com/p/bags/Dual-Pouch-Wristlet/_/prod10930207',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/eGYZyQ1Ulm1wagwh',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/28/53/d9/34/3e/36/1f/96/a8/90/861f68baa07d7c0f94cc.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'leila-kendra-elisa',
@@ -465,7 +1372,9 @@
             note: '15-inch 14k gold-plated chain with 2-inch extender',
             promoCode: null,
             promoLabel: null,
-            url: 'https://www.nordstrom.com/sr?keyword=Kendra+Scott+Elisa+Necklace+Rose+Quartz'
+            url: 'https://www.nordstrom.com/s/kendra-scott-elisa-necklace/5380505',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/QP4immeAW236gbLX',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/54/ff/f6/39/07/ae/59/36/ae/2a/7c1ec669fb1d28de5764.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'leila-kendra-emilie',
@@ -474,10 +1383,12 @@
             store: 'Kendra Scott',
             salePrice: 44.10,
             originalPrice: 63.00,
-            note: '30% off during Kendra Scott Yellow Friday / Black Friday event',
+            note: '30% off during Kendra Scott Yellow Friday / Black Friday event (also Amazon Prime Deal)',
             promoCode: null,
             promoLabel: '30% Off Yellow Friday Sale',
-            url: 'https://www.kendrascott.com/search?q=Emilie+Link+Bracelet'
+            url: 'https://www.kendrascott.com/jewelry/bracelets/emilie-gold-chain-bracelet-in-iridescent-drusy/1000663033.html',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/B1qyc4peZPakDpYX',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/77/50/b2/4a/75/58/eb/71/f5/8e/0e12c96f3b9537f40c6a.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'leila-ugg-blanket',
@@ -489,7 +1400,9 @@
             note: 'Extra fluffy reversible faux fur throw blanket — over 55% off',
             promoCode: null,
             promoLabel: null,
-            url: 'https://www.nordstrom.com/sr?keyword=UGG+Euphoria+Throw+Blanket'
+            url: 'https://www.nordstrom.com/s/ugg-euphoria-throw-blanket/6227469',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/g2b4YiNxz11v7fIZ',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/12/a5/ab/09/7d/c3/aa/e3/06/a4/fecffa47aeb8ecf60e4f.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'leila-vabches-vanity',
@@ -501,23 +1414,27 @@
             note: '39.8" makeup vanity table with 3 LED lighting modes & built-in charging station',
             promoCode: null,
             promoLabel: null,
-            url: 'https://www.macys.com/shop/featured/vabches-vanity-desk'
+            url: 'https://www.macys.com/shop/product/vabches-makeup-vanity-desk-with-mirror-9-hollywood-bulbs-and-3-lighting-modes-dressing-table-set?ID=18625219',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/CHMkvX9anQeeTxP4',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/ae/4d/61/ef/9a/ad/40/a0/ce/66/543536d7914649d31b99.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'leila-hollister-comforter',
             title: 'Hollister Reversible Jersey Puff Comforter Set (Pink/Brown Stripe)',
             category: 'Bedroom & Cozy Home',
-            store: 'Hollister',
+            store: 'Target',
             salePrice: 38.47,
             originalPrice: 54.95,
             note: '30% off everything during Hollister Black Friday Sale',
             promoCode: null,
             promoLabel: '30% Off Sitewide Black Friday',
-            url: 'https://www.hollisterco.com/shop/us/search?searchTerm=Reversible+Jersey+Puff+Comforter'
+            url: 'https://www.target.com/p/-/A-95199303',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/kH94tBkFboRkSw12',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/df/4a/66/b1/6e/fb/ae/f9/ab/3a/863cb41225467618f32b.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'leila-comfrt-blanket',
-            title: 'Comfrt Dreamer Blanket (Savannah Cat / Mocha Milk)',
+            title: 'Comfrt Dreamer Blanket (Savannah Cat / Mocha Milk, Medium)',
             category: 'Bedroom & Cozy Home',
             store: 'Comfrt',
             salePrice: 69.30,
@@ -525,11 +1442,13 @@
             note: 'Drops to $69.30 when stacked with Comfrt\'s extra 30% off $95+ Black Friday promo',
             promoCode: null,
             promoLabel: 'Extra 30% Off Orders $95+',
-            url: 'https://comfrt.com/search?q=Dreamer+Blanket'
+            url: 'https://comfrt.com/products/dreamer-blanket',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/vCU3aBDXcjecM1Lm',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/e6/ef/93/cb/0e/0e/28/8f/16/a3/b5aedf9f594101c0bc83.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'leila-comfrt-sweats-hoodie',
-            title: 'Comfrt Basic Wide Leg Sweatpants (Onyx Black) or Kids Hoodie',
+            title: 'Comfrt Basic Wide Leg Sweatpants (Onyx Black)',
             category: 'Apparel & Shoes',
             store: 'Comfrt',
             salePrice: 35.00,
@@ -537,43 +1456,51 @@
             note: 'Black Friday sale price — stack 2+ items to unlock an extra 30% off $95+',
             promoCode: null,
             promoLabel: 'Up to 80% Off + Extra 30% Off $95+',
-            url: 'https://comfrt.com/search?q=Basic+Wide+Leg+Sweatpants'
+            url: 'https://comfrt.com/products/basic-wide-leg-sweatpants',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/2KppT4j2ZoI75vns',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/05/0c/fd/c4/a3/d4/6e/59/4e/1b/02eb2271088483e0ec47.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'leila-whitefox-hoodie',
-            title: 'White Fox Offstage / "Chase the Sun" Oversized Hoodie',
+            title: 'White Fox Offstage Printed Oversized Hoodie (Lemon Ditsy or Leopard)',
             category: 'Apparel & Shoes',
-            store: 'White Fox Boutique',
+            store: 'Amazon',
             salePrice: 52.49,
             originalPrice: 74.99,
-            note: '30% off sitewide during White Fox Black Friday Sale (Lemon Ditsy, Leopard, Sky Blue)',
+            note: 'White Fox is an AU brand — link searches US sellers on Amazon (both Lemon Ditsy & Leopard on GoWish)',
             promoCode: null,
-            promoLabel: '30% Off Sitewide Black Friday',
-            url: 'https://whitefoxboutique.com/search?q=Offstage+Oversized+Hoodie'
+            promoLabel: 'US Seller Search',
+            url: 'https://www.amazon.com/s?k=White+Fox+Offstage+Oversized+Hoodie',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/UlvlWgQ5PHHaeon6',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/26/c8/52/75/17/d7/ef/c4/65/88/3419cf6e2ee786b2c311.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'leila-adidas-samba',
-            title: 'adidas Samba OG Sneakers (White Coral Pink / Aurora Coffee)',
+            title: 'adidas Samba OG Sneakers (White Coral Pink / Aurora Coffee Sandy Pink)',
             category: 'Apparel & Shoes',
-            store: "DICK'S Sporting Goods",
+            store: 'Shoe Palace',
             salePrice: 62.97,
             originalPrice: 109.99,
-            note: 'Classic leather upper with gum sole',
+            note: 'Classic leather upper with gum sole (GoWish lists White Coral Pink $80 & Aurora Coffee $86)',
             promoCode: null,
             promoLabel: null,
-            url: 'https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=adidas+Samba+OG'
+            url: 'https://www.shoepalace.com/products/adidas-ih9166-samba-og-womens-lifestyle-shoes-aurora-coffee-sandy-pink-cloud-white',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/biVZEwLcMIRektmb',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/40/fe/49/1d/fa/76/e8/b2/e4/f9/4adb788e996077e9b619.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'leila-touchland-set',
             title: 'Touchland Power Mist Top Five Hydrating Hand Sanitizer Set (5 pk)',
             category: 'Beauty & Gifts',
-            store: 'Ulta Beauty',
+            store: "Kohl's",
             salePrice: 23.62,
             originalPrice: 33.75,
             note: '30% off the entire Touchland brand during Ulta Black Friday',
             promoCode: null,
             promoLabel: '30% Off Touchland at Ulta',
-            url: 'https://www.ulta.com/brand/touchland'
+            url: 'https://www.kohls.com/product/prd-7132958/touchland-limited-edition-power-mist-hydrating-hand-sanitizer-top-5-set.jsp',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/tY1l0IeKaRhGenbT',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/8d/ce/ee/49/c6/5b/a3/d2/f9/31/8663900c9f67d0c2d505.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           },
           {
             id: 'leila-laneige-mask',
@@ -585,7 +1512,501 @@
             note: '25% off at Sephora Black Friday (select shades up to 50% off on Amazon)',
             promoCode: null,
             promoLabel: '25% Off Sephora Black Friday',
-            url: 'https://www.sephora.com/search?keyword=LANEIGE+Lip+Sleeping+Mask+Gingerbread'
+            url: 'https://www.sephora.com/product/laneige-lip-sleeping-mask-intense-hydration-lip-treatment-with-vitamin-c-P420652',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/6rJ4hlJdQwhnEctZ',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/ca/3a/fd/f2/df/96/78/00/4b/02/c7497522376970ee0e41.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          // --- Additional GoWish Sale Items ---
+          {
+            id: 'leila-kendra-ari-heart',
+            title: 'Kendra Scott Ari Heart Short Pendant Necklace (Rose Quartz)',
+            category: 'Bags & Jewelry',
+            store: 'Kendra Scott',
+            salePrice: 36.00,
+            originalPrice: 42.00,
+            note: '14k gold-plated brass, Rose Quartz',
+            promoCode: null,
+            promoLabel: '14% Off on GoWish',
+            url: 'https://www.kendrascott.com/necklaces/ari-heart-gold-pendant-necklace-in-rose-quartz/12101103233.html',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/cmHVYCnDE1H8J8fB',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/ee/cf/7b/63/e5/0d/23/84/34/c5/b287d2ac837c64e9a450.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          // --- Full GoWish Wishlist Items ---
+          {
+            id: 'leila-pink-palm-puff-hoodie',
+            title: 'Pink Palm Puff "Chase the Sun" Relaxed Hoodie (Sky Blue)',
+            category: 'Apparel & Shoes',
+            store: 'Pink Palm Puff',
+            salePrice: 98.00,
+            originalPrice: null,
+            note: 'Sky Blue relaxed hoodie',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://pinkpalmpuff.com/products/chase-the-sun-relaxed-hoodie-sky-blue',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/xQZjbU742hpfLmfi',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/bd/e6/55/78/dc/f1/4a/a5/ed/3b/d6451ed297f664cac7e3.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-edikted-polka-hoodie',
+            title: 'EDIKTED Chelsie Polka Dot Hoodie',
+            category: 'Apparel & Shoes',
+            store: 'EDIKTED',
+            salePrice: 56.00,
+            originalPrice: null,
+            note: 'Polka dot hoodie',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://edikted.com/products/chelsie-polka-dot-hoodie',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/W1CuE8cpHbHApfp7',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/cf/1b/ad/dc/99/82/66/c6/73/ab/9b34aa5b5f67515d79c8.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-hollister-camo-shorts',
+            title: 'Hollister Camo Fleece Shortie Shorts',
+            category: 'Apparel & Shoes',
+            store: 'Hollister',
+            salePrice: 29.00,
+            originalPrice: null,
+            note: 'Check Hollister 30% off sitewide Black Friday sale',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.hollisterco.com/shop/us/p/blue-camo-fleece-mini-shorts-55923319',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/FyltSfcqMx1CgAVH',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/a0/83/fe/17/de/da/d5/3d/b8/3c/f4c4e8c653acd8de9f57.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-hollister-miami-tee',
+            title: 'Hollister Easy Off-the-Shoulder Miami Graphic Tee',
+            category: 'Apparel & Shoes',
+            store: 'Hollister',
+            salePrice: 19.00,
+            originalPrice: null,
+            note: 'Off-the-shoulder Miami graphic tee',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.hollisterco.com/shop/us/search?searchTerm=Miami+Graphic+Tee',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/BrDEHk7ayf1Oef95',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/23/fb/15/79/78/d5/2a/45/92/0c/f606011f2b2e90d067ad.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-hollister-number-shorts',
+            title: 'Hollister Number Graphic Mini Fleece Shorts',
+            category: 'Apparel & Shoes',
+            store: 'Hollister',
+            salePrice: 19.00,
+            originalPrice: null,
+            note: 'Mini fleece shorts with number graphic',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.hollisterco.com/shop/us/p/graphic-fleece-shortie-shorts-9705121',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/7EZthi2DZ9NsxFsp',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/b7/12/f3/9a/4f/79/1b/76/52/c8/678fc79fa11eb6a34d92.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-la-california-tee',
+            title: 'LOS ANGELES California Arch T-Shirt (White, Cotton)',
+            category: 'Apparel & Shoes',
+            store: 'Walmart',
+            salePrice: 22.00,
+            originalPrice: null,
+            note: 'White cotton graphic tee',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.walmart.com/ip/Los-Angeles-California-Graphic-T-Shirt-Unisex-Classic-Fit-Cotton-Tee/5152341512',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/U0D9JShu5fsWG2ad',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/2a/f4/a9/be/dc/12/89/be/2e/5b/92281d196fd255298f7d.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-newport-beach-tee',
+            title: 'Newport Beach Collegiate T-Shirt',
+            category: 'Apparel & Shoes',
+            store: 'PacSun',
+            salePrice: 22.00,
+            originalPrice: null,
+            note: 'Collegiate graphic tee',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.pacsun.com/john-galt/chloe-newport-beach-top/0790601600533.html',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/sQilCcZOsbseRX05',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/19/01/68/50/52/b8/e3/d8/f7/91/88b598016249deede31b.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-ripcurl-hibiscus-tee',
+            title: 'RIP CURL Hibiscus Logo Tee (White, Cotton)',
+            category: 'Apparel & Shoes',
+            store: 'Rip Curl US',
+            salePrice: 22.00,
+            originalPrice: null,
+            note: 'White cotton logo tee',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.ripcurl.com/us/hibiscus-archive-boxy-tee-0qywte',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/wUkF1XXPwInIytKa',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/c7/0f/79/41/60/82/da/15/32/39/9ba8514d8752736cf39b.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-paul-frank-camo-tee',
+            title: 'Paul Frank Camo Star Julius T-Shirt (Cotton)',
+            category: 'Apparel & Shoes',
+            store: 'Amazon',
+            salePrice: 24.00,
+            originalPrice: null,
+            note: 'Camo Star Julius cotton tee',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/s?k=Paul+Frank+Camo+Star+Julius+T-Shirt',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/O0RJ3eV52MaQKLF1',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/2c/dd/17/4b/a9/45/d8/44/ca/b2/d8642f9b1d82669e9951.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-paul-frank-stars-tee',
+            title: 'Paul Frank Julius Stars T-Shirt',
+            category: 'Apparel & Shoes',
+            store: "Kohl's",
+            salePrice: 24.00,
+            originalPrice: null,
+            note: 'Julius Stars graphic tee',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.kohls.com/product/prd-6944265/juniors-paul-frank-star-graphic-tee.jsp',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/e6bOgvdnNIIzGgBh',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/56/c5/4d/81/16/55/a7/2b/15/ef/27e705da791968826c5b.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-live-tell-leopard-tee',
+            title: "Live & Tell Kids' Jersey T-Shirt (Black Leopard)",
+            category: 'Apparel & Shoes',
+            store: 'Walmart',
+            salePrice: 10.00,
+            originalPrice: null,
+            note: "Kids' Black Leopard jersey tee",
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.walmart.com/ip/LAT-6101-Youth-Fine-Jersey-T-Shirt/313361545',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/bzFtATj9YMALKfvM',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/77/04/ee/fa/2f/2d/51/1c/86/d5/4680a1d1133b6c6dd7f0.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-zedker-white-sweats',
+            title: 'Zedker Y2K Wide Leg Sweatpants (White)',
+            category: 'Apparel & Shoes',
+            store: 'Walmart',
+            salePrice: 14.00,
+            originalPrice: null,
+            note: 'White wide-leg sweatpants',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.walmart.com/ip/Zedker-Women-s-Wide-Leg-Sweatpants-High-Waisted-Baggy-Lounge-Pants-Casual-Flowy-Solid-Color-Trousers-White-Pants-for-Women/5277180482',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/Gp8Ukgdcb1gJeEXL',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/fe/a6/76/81/b6/aa/59/bc/ba/66/80823ce10a2f426197cf.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-nike-everyday-socks',
+            title: 'Nike Everyday Plus Cushioned Socks (6 Pack)',
+            category: 'Apparel & Shoes',
+            store: 'Nike US',
+            salePrice: 24.00,
+            originalPrice: null,
+            note: '6-pack cushioned crew socks',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.nike.com/t/everyday-plus-cushioned-training-crew-socks-6-pairs-vlRw4Q/SX6897-010',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/v9wnIGed3FopM4zj',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/15/35/23/13/0d/14/06/89/d2/34/37f5ed09a0164260b41f.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-comfrt-panther-hoodie',
+            title: 'Comfrt Minimalist Kids Hoodie (Panther Black)',
+            category: 'Apparel & Shoes',
+            store: 'Comfrt',
+            salePrice: 65.00,
+            originalPrice: null,
+            note: 'Kids, Panther Black — check Comfrt Black Friday sitewide markdowns',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://comfrt.com/products/minimalist-kids-hoodie',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/cLSldfe99YNX0Bbc',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/a9/a9/23/ee/77/b4/e9/d2/83/a3/77daebcb5bfc27148fc1.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-comfrt-peach-hoodie',
+            title: 'Comfrt Signature Kids Hoodie (Peach, CloudTouch Heavyweight Fleece)',
+            category: 'Apparel & Shoes',
+            store: 'Comfrt',
+            salePrice: 65.00,
+            originalPrice: null,
+            note: 'Kids, Peach — check Comfrt Black Friday sitewide markdowns',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://comfrt.com/products/signature-kids-hoodie',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/6vOyKGiwlmFb1BUu',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/47/c9/a3/73/47/91/9a/5c/58/f8/0dbfb9037c4973625260.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-next-duvet-set',
+            title: 'Next Reversible Duvet Cover and Pillowcase Set',
+            category: 'Bedroom & Cozy Home',
+            store: 'Amazon',
+            salePrice: 30.00,
+            originalPrice: null,
+            note: 'Reversible duvet cover + pillowcase set',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/s?k=Reversible+Duvet+Cover+and+Pillowcase+Set',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/QNCVPdbRm7fz8YIN',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/82/4b/78/df/e5/e7/26/bb/d8/1e/24b0eb9ca51c37fb2286.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-fardes-wall-prints',
+            title: 'Fardes Wall Decor Prints (50 pcs, 4x6 in, Pastel)',
+            category: 'Bedroom & Cozy Home',
+            store: 'Amazon',
+            salePrice: 9.00,
+            originalPrice: null,
+            note: '50 pastel collage wall prints',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/dp/B09NGP2CY6',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/IodaOZodFtxC9wjk',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/cb/f0/2f/b9/2b/7c/4f/56/ba/ad/31405ad020d378d86428.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-xege-beanbag-cover',
+            title: 'XeGe Wide Striped Bean Bag Chair Cover (White, Faux Rabbit Fur)',
+            category: 'Bedroom & Cozy Home',
+            store: 'Amazon',
+            salePrice: 29.00,
+            originalPrice: null,
+            note: 'White faux rabbit fur bean bag cover',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/dp/B0D5CTH1D3',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/Drt8xxwlFjt1v1hx',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/28/d3/a7/4c/48/04/11/24/70/07/5cd67ba953491417be4d.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-owala-freesip-bows',
+            title: 'Owala FreeSip Water Bottle — Tied and True Blue Bows (32oz)',
+            category: 'Beauty & Gifts',
+            store: 'Urban Outfitters',
+            salePrice: 60.00,
+            originalPrice: null,
+            note: '32oz stainless steel, Tied and True Blue Bows edition',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.urbanoutfitters.com/shop/owala-uo-exclusive-freesip-32-oz-bow-water-bottle',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/YndRIdlmORPvzIjB',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/b2/0e/fc/a2/ed/ba/ae/9b/25/a4/033b4f1fbc196b238e15.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-rhode-lip-tint',
+            title: 'rhode Peptide Lip Tint (Ribbon, 10ml)',
+            category: 'Beauty & Gifts',
+            store: 'rhode',
+            salePrice: 20.00,
+            originalPrice: null,
+            note: 'Shade: Ribbon, 10ml',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.rhodeskin.com/products/peptide-lip-tint-ribbon',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/XorHMbbDhnZ9thoW',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/d1/1f/ac/95/8a/f1/52/eb/5b/57/3188a50b78e43390b067.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-summer-fridays-minis',
+            title: 'Summer Fridays The Lip Butter Balm Minis (4 pcs)',
+            category: 'Beauty & Gifts',
+            store: 'Summer Fridays',
+            salePrice: 20.00,
+            originalPrice: null,
+            note: '4-piece mini lip butter balm set',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://summerfridays.com/products/the-lip-butter-balm-minis',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/GwORGcVDqiK02xat',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/1e/24/b4/94/ca/83/21/ac/64/80/46183918f7c735403646.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-starbucks-gift-card',
+            title: 'Starbucks $15 Physical Gift Card',
+            category: 'Beauty & Gifts',
+            store: 'Best Buy',
+            salePrice: 15.00,
+            originalPrice: null,
+            note: '$15 physical gift card',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.bestbuy.com/site/starbucks-15-gift-card/7387676.p?skuId=7387676',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/oI2wfb1p7vUqubLV',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/51/fd/56/81/01/05/ef/67/0d/a3/b6ec356d6958ef342cb0.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-szpsgc-ipad-case',
+            title: 'SZPSGC iPad 9th/8th/7th Gen 10.2-inch Case (Pink)',
+            category: 'Tech & Accessories',
+            store: 'Amazon',
+            salePrice: 12.00,
+            originalPrice: null,
+            note: 'Pink 10.2-inch iPad case',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/s?k=SZPSGC+iPad+10.2+Case+Pink',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/uPKToSOpEjbeZEK7',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/5a/9f/b7/28/fc/2c/74/c0/cc/36/70ed6991904e3503bb3a.png?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-fintie-slimshell-case',
+            title: 'Fintie SlimShell Case (White/Black Polka Dot)',
+            category: 'Tech & Accessories',
+            store: 'Amazon',
+            salePrice: 15.00,
+            originalPrice: null,
+            note: 'White/Black Polka Dot protective case',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/s?k=Fintie+SlimShell+Case+Polka+Dot',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/vkhSTee2NOsIPBMW',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/a9/0e/66/ae/73/ec/1c/0c/dd/aa/5112696f614a9b09bd04.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-jellycat-egg',
+            title: 'Jellycat Amuseables Happy Boiled Egg',
+            category: 'Plushies, Toys & Snacks',
+            store: 'Jellycat',
+            salePrice: 23.00,
+            originalPrice: null,
+            note: 'Rarely goes on sale — grab early at Nordstrom or Jellycat.com',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://us.jellycat.com/amuseables-happy-boiled-egg/',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/rb4XgngvW5PXSsoc',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/b7/b8/a5/22/8e/c5/f2/0d/24/cc/f4be171156d50e44b31c.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-jellycat-pretzel',
+            title: 'Jellycat Amuseables Pretzel',
+            category: 'Plushies, Toys & Snacks',
+            store: 'Nordstrom',
+            salePrice: 30.00,
+            originalPrice: null,
+            note: 'Rarely goes on sale — grab early at Nordstrom or Jellycat.com',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.nordstrom.com/s/jellycat-amuseables-pretzel/6099617',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/Hka0JcF7ddg5QuTH',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/9e/a2/d6/75/49/82/9a/0e/82/3b/e08a8505d925360e6b47.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-jellycat-pickle',
+            title: 'Jellycat Amuseables Pickle',
+            category: 'Plushies, Toys & Snacks',
+            store: 'Nordstrom',
+            salePrice: 28.00,
+            originalPrice: null,
+            note: 'Rarely goes on sale — grab early at Nordstrom or Jellycat.com',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.nordstrom.com/s/jellycat-amuseables-pickle/7663248',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/watKquINzwfUbbxA',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/9a/11/a9/0e/d8/96/3a/c7/05/5a/034e26dc8c7750b8a45b.webp?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-twirly-rollz-ice-cream',
+            title: 'Twirly Rollz Ice Cream Maker (Mint Green, Stainless Steel)',
+            category: 'Plushies, Toys & Snacks',
+            store: 'Amazon',
+            salePrice: 29.00,
+            originalPrice: null,
+            note: 'Mint green rolled ice cream maker',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/dp/B0H127VFBR',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/cTu3fhAXe2cFejdE',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/68/68/3b/52/c5/24/d1/5c/e0/78/b4a7a7b1e385e8d5915a.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-squishy-diy-kit',
+            title: 'Crunchy Squishy Making Kit DIY Cheese Butter Stress Ball (16 pcs)',
+            category: 'Plushies, Toys & Snacks',
+            store: 'Amazon',
+            salePrice: 15.00,
+            originalPrice: null,
+            note: '16-piece DIY squishy stress ball kit',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/dp/B0HJWBCSM9',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/ccBSfivuFXBIZRRf',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/3a/6b/50/ad/fc/0c/78/be/3e/a1/3211530db94e2e9161fc.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-crunchy-squishy-5pk',
+            title: 'Crunchy Squishy Stress Relief Squeeze Toy (5 pcs)',
+            category: 'Plushies, Toys & Snacks',
+            store: 'Amazon',
+            salePrice: 17.00,
+            originalPrice: null,
+            note: '5-pack crunchy stress relief toys',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/dp/B0HBWRSM1Z',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/OecnI0G9Vf658mPa',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/5e/39/f5/4d/3f/4b/59/50/7a/16/62f182224696e5f8440d.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-crunchy-squishy-mystery-6pk',
+            title: '6 Pack Crunchy Squishy Mystery Box (6 pcs)',
+            category: 'Plushies, Toys & Snacks',
+            store: 'Amazon',
+            salePrice: 32.00,
+            originalPrice: null,
+            note: '6-piece crunchy squishy mystery box',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/dp/B0HGRDM78F',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/kosapKErkt5XPgnC',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/36/7f/1d/03/56/28/1e/30/7c/89/446f0dc81c3938014c7f.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-smushers-squeeze-toy',
+            title: 'Smushers Squeeze Face Toy (Variant G)',
+            category: 'Plushies, Toys & Snacks',
+            store: 'Hot Topic',
+            salePrice: 5.00,
+            originalPrice: null,
+            note: 'Stocking stuffer novelty squeeze face toy',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.hottopic.com/product/smushers-smush-face-assorted-blind-squishy-toy/36376025.html',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/JWOWz0nV4gKlbE2c',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/50/c0/76/f6/cf/bd/e1/fd/df/78/451675862de59e3e1b47.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-big-strawberry-squishy',
+            title: 'Red Big Strawberry Squishy Toy (Pink, 7.8cm)',
+            category: 'Plushies, Toys & Snacks',
+            store: 'Amazon',
+            salePrice: 1.00,
+            originalPrice: null,
+            note: '2026 edition strawberry squishy, 7.8cm',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.amazon.com/dp/B0H1H93WDD',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/EBS3RqeyWkQXdHyJ',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/bf/2a/d6/7e/73/98/d5/58/47/6a/0abc223d478e37368af4.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
+          },
+          {
+            id: 'leila-trufru-strawberries',
+            title: 'Tru Fru Milk & White Chocolate Frozen Strawberries (8oz)',
+            category: 'Plushies, Toys & Snacks',
+            store: 'Target',
+            salePrice: 7.00,
+            originalPrice: null,
+            note: '8oz frozen chocolate-covered strawberries',
+            promoCode: null,
+            promoLabel: null,
+            url: 'https://www.target.com/p/tru-fru-white-and-milk-chocolate-frozen-strawberries-8oz/-/A-81476036',
+            goWishUrl: 'https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/bdF0wGv6ECR7deM4',
+            image: 'https://img.gowish.com/gowish-prod-storage/files/86/f9/58/77/6a/1f/fa/69/16/73/da65aac1ae817012ac54.png?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85'
           }
         ],
         tips: [
@@ -594,21 +2015,27 @@
             body: 'Comfrt\'s <strong>extra 30% off $95+</strong> stacks on top of their $35 sweatpants and hoodies (plus the Dreamer Blanket), and White Fox Boutique is running <strong>30% off sitewide</strong> for Black Friday.'
           },
           {
-            title: '2. Beauty & Stocking Stuffers at Ulta / Sephora',
-            body: 'Ulta has <strong>30% off all Touchland</strong> mists, and Sephora/Amazon have <strong>25%–50% off LANEIGE</strong> lip masks and <strong>Summer Fridays</strong> minis.'
+            title: '2. 1-Click Live Deal Search on Every Card',
+            body: 'Use the <strong>Google Shopping</strong> or <strong>Amazon</strong> buttons on any card to instantly check live deals for every item on Leila\'s GoWish list.'
           },
           {
-            title: '3. Jellycat Amuseables & Squishies',
-            body: 'Jellycat Amuseables (<strong>Pickle $28, Pretzel $30, Happy Boiled Egg $23</strong>) rarely go on sale and sell out fast—grab those early at Nordstrom or Jellycat.com if someone claims them.'
+            title: '3. Sync with Leila\'s GoWish to Block Duplicates',
+            body: 'After claiming an item here, tap <strong>GoWish ↗</strong> on the card (or <a href="https://gowish.com/s/e4mv5n" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-forest-800 hover:text-forest-950">Open Leila\'s GoWish List ↗</a>) and click <strong>"Reserve wish"</strong> so everyone knows it\'s taken.'
           }
         ]
       }
     };
 
+    const DEAL_TYPE_FILTERS = [
+      { id: 'all', label: 'All Wishlist' },
+      { id: 'sale', label: 'On Sale' },
+      { id: 'regular', label: 'Regular Price' }
+    ];
+
     const STATUS_FILTERS = [
-      { id: 'all', label: 'All Items' },
-      { id: 'unclaimed', label: 'Unclaimed Only' },
-      { id: 'claimed', label: 'Claimed Only' }
+      { id: 'all', label: 'All' },
+      { id: 'unclaimed', label: 'Unclaimed' },
+      { id: 'claimed', label: 'Claimed' }
     ];
 
     // =========================================================================
@@ -622,6 +2049,7 @@
         leila: {}
       },
       selectedCategory: 'all',
+      selectedDealType: 'all',
       selectedStatus: 'all',
       searchQuery: ''
     };
@@ -833,6 +2261,26 @@
       return Math.round(((orig - sale) / orig) * 100);
     }
 
+    function isSaleItem(item) {
+      return calcSavingsPercent(item.salePrice, item.originalPrice) > 0 || Boolean(item.promoCode) || Boolean(item.promoLabel);
+    }
+
+    function buildDealSearchUrls(query) {
+      const q = encodeURIComponent(query.trim());
+      return {
+        googleShopping: `https://www.google.com/search?tbm=shop&gl=us&hl=en&q=${q}`,
+        amazon: `https://www.amazon.com/s?k=${q}`
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     let toastTimeout = null;
     function showToast(message) {
       const toast = document.getElementById('toast');
@@ -887,6 +2335,8 @@
           ? 'bg-gold-500 text-forest-950'
           : 'bg-white text-slate-700 border border-cream-200';
 
+        const saleCount = kid.deals.filter(isSaleItem).length;
+
         return `
           <button
             type="button"
@@ -898,12 +2348,12 @@
               <div class="truncate">
                 <div class="font-serif text-base sm:text-lg font-bold leading-tight truncate">${kid.tabLabel}</div>
                 <div class="text-[11px] sm:text-xs ${isActive ? 'text-forest-100' : 'text-slate-500'}">
-                  ${claimedCount} of ${kid.deals.length} deals claimed
+                  ${claimedCount} of ${kid.deals.length} claimed • ${saleCount} on sale
                 </div>
               </div>
             </div>
             <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-extrabold ${badgeClasses}">
-              ${kid.deals.length} Deals
+              ${kid.deals.length} Items
             </span>
           </button>
         `;
@@ -915,6 +2365,7 @@
           if (nextKid !== appState.activeKid) {
             appState.activeKid = nextKid;
             appState.selectedCategory = 'all';
+            appState.selectedDealType = 'all';
             appState.selectedStatus = 'all';
             appState.searchQuery = '';
             document.getElementById('searchInput').value = '';
@@ -1104,6 +2555,31 @@
         });
       });
 
+      const dealTypeContainer = document.getElementById('dealTypePillsContainer');
+      const saleCount = activeDeals.filter(isSaleItem).length;
+      const regularCount = activeDeals.length - saleCount;
+      dealTypeContainer.innerHTML = DEAL_TYPE_FILTERS.map(dt => {
+        const isActive = appState.selectedDealType === dt.id;
+        const countLabel = dt.id === 'all' ? activeDeals.length : (dt.id === 'sale' ? saleCount : regularCount);
+        const baseClasses = 'px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer border';
+        const stateClasses = isActive
+          ? 'bg-forest-900 text-white border-forest-900 shadow-2xs'
+          : 'bg-white text-slate-600 border-slate-200 hover:border-forest-700 hover:text-forest-900';
+        return `
+          <button data-deal-type="${dt.id}" class="deal-type-pill-btn ${baseClasses} ${stateClasses}">
+            ${dt.label} (${countLabel})
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.deal-type-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.selectedDealType = btn.dataset.dealType;
+          renderFilters();
+          renderDealsGrid();
+        });
+      });
+
       const statusContainer = document.getElementById('statusPillsContainer');
       statusContainer.innerHTML = STATUS_FILTERS.map(st => {
         const isActive = appState.selectedStatus === st.id;
@@ -1132,15 +2608,22 @@
         case 'Tech & Accessories':
           return 'bg-sky-50 text-sky-800 border-sky-200';
         case 'Handbags':
+        case 'Handbags & Jewelry':
         case 'Bags & Jewelry':
           return 'bg-amber-50 text-amber-900 border-amber-200';
         case 'Apparel & Footwear':
+        case 'Apparel & Shoes':
           return 'bg-emerald-50 text-emerald-900 border-emerald-200';
         case 'Hair Tools & Skincare':
+        case 'Hair, Beauty & Skincare':
         case 'Beauty & Gifts':
           return 'bg-rose-50 text-rose-800 border-rose-200';
         case 'Bedroom & Cozy Home':
+        case 'Bedroom & Room Decor':
           return 'bg-indigo-50 text-indigo-800 border-indigo-200';
+        case 'Plushies, Crafts & Fun':
+        case 'Plushies, Toys & Snacks':
+          return 'bg-purple-50 text-purple-800 border-purple-200';
         default:
           return 'bg-slate-100 text-slate-700 border-slate-200';
       }
@@ -1149,16 +2632,21 @@
     function renderDealsGrid() {
       const grid = document.getElementById('dealsGrid');
       const emptyState = document.getElementById('emptyState');
+      const emptyExternalSearch = document.getElementById('emptyExternalSearch');
       const activeDeals = getActiveKidDeals();
       const activeClaims = getActiveKidClaims();
 
       const filteredItems = activeDeals.filter(item => {
         const claim = activeClaims[item.id];
         const isClaimed = claim && claim.shopperIndex !== null && claim.shopperIndex !== undefined;
+        const onSale = isSaleItem(item);
 
         if (appState.selectedCategory !== 'all' && item.category !== appState.selectedCategory) {
           return false;
         }
+
+        if (appState.selectedDealType === 'sale' && !onSale) return false;
+        if (appState.selectedDealType === 'regular' && onSale) return false;
 
         if (appState.selectedStatus === 'unclaimed' && isClaimed) return false;
         if (appState.selectedStatus === 'claimed' && !isClaimed) return false;
@@ -1170,7 +2658,9 @@
             item.store,
             item.category,
             item.promoCode || '',
-            item.note || ''
+            item.promoLabel || '',
+            item.note || '',
+            item.goWishReserved ? 'reserved gowish' : ''
           ].join(' ').toLowerCase();
           if (!haystack.includes(q)) return false;
         }
@@ -1181,6 +2671,22 @@
       if (filteredItems.length === 0) {
         grid.innerHTML = '';
         emptyState.classList.remove('hidden');
+        const trimmedQ = appState.searchQuery.trim();
+        if (trimmedQ) {
+          const extUrls = buildDealSearchUrls(trimmedQ);
+          emptyExternalSearch.innerHTML = `
+            <a href="${extUrls.googleShopping}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-forest-900 border border-cream-200 text-xs font-semibold transition">
+              Search Google Shopping for "${escapeHtml(trimmedQ)}" ↗
+            </a>
+            <a href="${extUrls.amazon}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-forest-900 border border-cream-200 text-xs font-semibold transition">
+              Search Amazon for "${escapeHtml(trimmedQ)}" ↗
+            </a>
+          `;
+          emptyExternalSearch.classList.remove('hidden');
+        } else {
+          emptyExternalSearch.classList.add('hidden');
+          emptyExternalSearch.innerHTML = '';
+        }
         return;
       }
 
@@ -1192,12 +2698,39 @@
         const isPurchased = Boolean(claim.purchased);
         const claimedName = isClaimed ? appState.shoppers[claim.shopperIndex] : '';
         const savingsPct = calcSavingsPercent(item.salePrice, item.originalPrice);
+        const onSale = isSaleItem(item);
+        const searchUrls = buildDealSearchUrls(item.title);
+        const primaryUrl = item.url || item.goWishUrl || searchUrls.googleShopping;
+        const primaryLabel = item.url
+          ? (onSale ? 'Shop Deal ↗' : `Shop at ${item.store} ↗`)
+          : 'View on GoWish ↗';
 
         let cardBorderBg = 'bg-white border-cream-200 hover:border-forest-700/40';
         if (isPurchased) {
           cardBorderBg = 'bg-slate-50/90 border-forest-300 opacity-85';
         } else if (isClaimed) {
           cardBorderBg = 'bg-forest-50/40 border-forest-300';
+        }
+
+        let topRightBadgeHtml = '';
+        if (savingsPct > 0) {
+          topRightBadgeHtml = `
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-berry-600 text-white shrink-0">
+              Save ${savingsPct}%
+            </span>
+          `;
+        } else if (onSale) {
+          topRightBadgeHtml = `
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gold-500 text-forest-950 shrink-0">
+              Deal
+            </span>
+          `;
+        } else {
+          topRightBadgeHtml = `
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cream-100 text-slate-600 border border-cream-200 shrink-0">
+              GoWish List
+            </span>
+          `;
         }
 
         let promoSectionHtml = '';
@@ -1242,33 +2775,62 @@
               <span class="text-forest-700 font-medium">Awaiting purchase</span>
             </div>
           `;
+        } else if (item.goWishReserved) {
+          statusRibbonHtml = `
+            <div class="px-4 py-1.5 bg-amber-50 text-amber-900 border-b border-amber-200 text-xs font-bold flex items-center justify-between">
+              <span>⚠️ Reserved on GoWish</span>
+              <span class="text-amber-700 font-medium">Check before buying</span>
+            </div>
+          `;
         }
+
+        const priceHtml = item.salePrice > 0
+          ? `<span class="text-2xl font-extrabold text-forest-950">${formatCurrency(item.salePrice)}</span>
+             ${item.originalPrice && item.originalPrice > item.salePrice ? `<span class="text-sm text-slate-400 line-through">${formatCurrency(item.originalPrice)}</span>` : ''}`
+          : `<span class="text-lg font-bold text-slate-600">Price varies</span>`;
 
         return `
           <article class="rounded-2xl border shadow-xs transition-all duration-200 flex flex-col justify-between overflow-hidden ${cardBorderBg}">
             <div>
               ${statusRibbonHtml}
 
+              ${item.image ? `
+                <a
+                  href="${primaryUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card-img-wrap block relative bg-white border-b border-cream-200/80 overflow-hidden group"
+                >
+                  <div class="h-52 w-full flex items-center justify-center p-3 bg-gradient-to-b from-cream-50/50 to-white">
+                    <img
+                      src="${item.image}"
+                      alt="${escapeHtml(item.title)}"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      onerror="this.closest('.card-img-wrap').style.display='none'"
+                      class="max-h-full max-w-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                </a>
+              ` : ''}
+
               <div class="p-5">
                 <div class="flex items-center justify-between gap-2 mb-2.5">
                   <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${getCategoryBadgeStyle(item.category)}">
                     ${item.category}
                   </span>
-                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-berry-600 text-white">
-                    Save ${savingsPct}%
-                  </span>
+                  ${topRightBadgeHtml}
                 </div>
 
                 <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug ${isPurchased ? 'line-through decoration-slate-400 text-slate-600' : ''}">
                   ${item.title}
                 </h3>
                 <div class="text-xs font-semibold text-forest-800 mt-1">
-                  Sold at <strong>${item.store}</strong>
+                  ${item.store === 'GoWish' ? 'Listed on <strong>GoWish</strong>' : `Brand / Store: <strong>${item.store}</strong>`}
                 </div>
 
                 <div class="mt-3 flex items-baseline gap-2.5">
-                  <span class="text-2xl font-extrabold text-forest-950">${formatCurrency(item.salePrice)}</span>
-                  <span class="text-sm text-slate-400 line-through">${formatCurrency(item.originalPrice)}</span>
+                  ${priceHtml}
                 </div>
 
                 ${item.note ? `<p class="mt-2 text-xs text-slate-600 leading-relaxed">${item.note}</p>` : ''}
@@ -1277,15 +2839,47 @@
               </div>
             </div>
 
-            <div class="px-5 pb-5 pt-3 border-t border-cream-200/80 bg-cream-50/40 space-y-3">
+            <div class="px-5 pb-5 pt-3 border-t border-cream-200/80 bg-cream-50/40 space-y-2.5">
               <a
-                href="${item.url}"
+                href="${primaryUrl}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold shadow-2xs transition"
+                class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl ${onSale ? 'bg-forest-800 hover:bg-forest-900 text-white' : 'bg-forest-900/90 hover:bg-forest-950 text-white'} text-sm font-semibold shadow-2xs transition"
               >
-                <span>Shop Deal ↗</span>
+                <span>${primaryLabel}</span>
               </a>
+
+              <div class="flex items-center gap-1.5">
+                <a
+                  href="${searchUrls.googleShopping}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-cream-100 text-slate-700 border border-slate-200 text-[11px] font-semibold transition"
+                  title="Search Google Shopping for deals on this item"
+                >
+                  <span>Google Deals ↗</span>
+                </a>
+                <a
+                  href="${searchUrls.amazon}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-cream-100 text-slate-700 border border-slate-200 text-[11px] font-semibold transition"
+                  title="Search Amazon for this item"
+                >
+                  <span>Amazon ↗</span>
+                </a>
+                ${item.url && item.goWishUrl ? `
+                  <a
+                    href="${item.goWishUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-gold-100/80 hover:bg-gold-100 text-amber-950 border border-amber-200 text-[11px] font-semibold transition"
+                    title="Open this item directly on GoWish"
+                  >
+                    <span>GoWish ↗</span>
+                  </a>
+                ` : ''}
+              </div>
 
               <div class="flex items-center justify-between gap-2.5 pt-1">
                 <div class="flex-1">
@@ -1480,6 +3074,7 @@
 
     document.getElementById('clearFiltersBtn').addEventListener('click', () => {
       appState.selectedCategory = 'all';
+      appState.selectedDealType = 'all';
       appState.selectedStatus = 'all';
       appState.searchQuery = '';
       document.getElementById('searchInput').value = '';
