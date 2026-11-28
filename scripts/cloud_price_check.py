@@ -31,7 +31,7 @@ FIREBASE_CLAIMS_URL = (
     "wishlistTracker/zara2026/claimsByKid.json"
 )
 PT_TZ = ZoneInfo("America/Los_Angeles")
-DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip() or "gemini-3.8-flash"
+DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 
 
 def fetch_purchased_items() -> set[tuple[str, str]]:

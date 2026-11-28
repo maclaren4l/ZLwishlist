@@ -13,9 +13,9 @@ on:
         default: false
         type: boolean
       model:
-        description: 'Gemini model override (default: gemini-3.8-flash)'
+        description: 'Gemini model override (default: gemini-3.5-flash-lite)'
         required: false
-        default: 'gemini-3.8-flash'
+        default: 'gemini-3.5-flash-lite'
         type: string
 
 permissions:
@@ -31,20 +31,36 @@ jobs:
     timeout-minutes: 20
 
     steps:
+      - name: Check holiday schedule cutoff (auto-stops after Dec 19, 2026)
+        id: cutoff
+        if: github.event_name == 'schedule'
+        run: |
+          TODAY_PT=$(TZ="America/Los_Angeles" date +"%Y%m%d")
+          if [ "$TODAY_PT" -gt "20261219" ]; then
+            echo "Holiday schedule ended after Dec 19, 2026 (today is $TODAY_PT); skipping to save API credits."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout repository
+        if: steps.cutoff.outputs.skip != 'true'
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Set up Python 3.12
+        if: steps.cutoff.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install Gemini SDK & Pydantic
+        if: steps.cutoff.outputs.skip != 'true'
         run: python -m pip install --upgrade pip google-genai pydantic
 
       - name: Verify GEMINI_API_KEY secret is configured
+        if: steps.cutoff.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -54,9 +70,10 @@ jobs:
           fi
 
       - name: Search live prices & promos via Gemini + Google Search
+        if: steps.cutoff.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ inputs.model || 'gemini-3.8-flash' }}
+          GEMINI_MODEL: ${{ inputs.model || 'gemini-3.5-flash-lite' }}
         run: |
           python3 scripts/cloud_price_check.py \
             --output /tmp/zlwishlist_daily_updates.json \
@@ -65,6 +82,7 @@ jobs:
 
       - name: Validate & apply updates to deals.json
         id: apply_updates
+        if: steps.cutoff.outputs.skip != 'true'
         run: |
           set -o pipefail
           DRY_FLAG=""
@@ -74,7 +92,7 @@ jobs:
           python3 scripts/apply_price_updates.py $DRY_FLAG /tmp/zlwishlist_daily_updates.json | tee /tmp/apply_summary.txt
 
       - name: Write GitHub Actions job summary
-        if: always()
+        if: always() && steps.cutoff.outputs.skip != 'true'
         run: |
           {
             echo "## 🎄 Daily Wishlist Price Check Summary"
@@ -85,7 +103,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Safety check — ensure only deals.json changed
-        if: inputs.dry_run != true
+        if: inputs.dry_run != true && steps.cutoff.outputs.skip != 'true'
         run: |
           CHANGED_FILES=$(git status --porcelain | awk '{print $2}')
           if [ -n "$CHANGED_FILES" ] && [ "$CHANGED_FILES" != "deals.json" ]; then
@@ -94,7 +112,7 @@ jobs:
           fi
 
       - name: Commit & push updated deals.json to main
-        if: inputs.dry_run != true
+        if: inputs.dry_run != true && steps.cutoff.outputs.skip != 'true'
         run: |
           if git diff --quiet deals.json; then
             echo "No changes to deals.json; nothing to commit."
