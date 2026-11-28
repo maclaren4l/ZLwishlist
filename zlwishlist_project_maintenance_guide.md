@@ -24,10 +24,13 @@ This project intentionally uses a **single-file architecture** (`index.html`) wi
 
 ```text
 ZLwishlist/
+├── .github/workflows/
+│   └── daily-price-check.yml         # Cloud daily 7 AM PST GitHub Actions workflow (zero local machine needed)
 ├── index.html                        # Application UI, Firebase sync, and live price-check banner
 ├── deals.json                        # Wishlist catalog, prices, promos & lastVerified timestamp
 ├── scripts/
-│   ├── daily_sales_workflow.py       # Store-grouped parallel live-sales checker workflow
+│   ├── cloud_price_check.py          # Gemini API + Google Search grounding price checker (for GitHub Actions)
+│   ├── daily_sales_workflow.py       # Local Antigravity store-grouped parallel live-sales workflow
 │   └── apply_price_updates.py        # Validated deals.json updater (ID lock + purchased-item freeze)
 └── zlwishlist_project_maintenance_guide.md
 ```

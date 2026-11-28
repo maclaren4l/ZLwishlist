@@ -1,0 +1,109 @@
+name: Daily Wishlist Price & Discount Check
+
+on:
+  schedule:
+    # 07:00 AM Pacific Standard Time (UTC-8) = 15:00 UTC daily
+    # (During Pacific Daylight Time / UTC-7 in summer, change 15 -> 14 if desired)
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Validate and preview changes without committing/pushing'
+        required: false
+        default: false
+        type: boolean
+      model:
+        description: 'Gemini model override (default: gemini-2.5-flash)'
+        required: false
+        default: 'gemini-2.5-flash'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-wishlist-price-check
+  cancel-in-progress: false
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Gemini SDK & Pydantic
+        run: python -m pip install --upgrade pip google-genai pydantic
+
+      - name: Verify GEMINI_API_KEY secret is configured
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY secret is missing. Add it in Repo Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Search live prices & promos via Gemini + Google Search
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model || 'gemini-2.5-flash' }}
+        run: |
+          python3 scripts/cloud_price_check.py \
+            --output /tmp/zlwishlist_daily_updates.json \
+            --model "$GEMINI_MODEL" \
+            --workers 3
+
+      - name: Validate & apply updates to deals.json
+        id: apply_updates
+        run: |
+          set -o pipefail
+          DRY_FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          python3 scripts/apply_price_updates.py $DRY_FLAG /tmp/zlwishlist_daily_updates.json | tee /tmp/apply_summary.txt
+
+      - name: Write GitHub Actions job summary
+        if: always()
+        run: |
+          {
+            echo "## 🎄 Daily Wishlist Price Check Summary"
+            echo ""
+            echo '```text'
+            cat /tmp/apply_summary.txt 2>/dev/null || echo "No summary log generated."
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Safety check — ensure only deals.json changed
+        if: inputs.dry_run != true
+        run: |
+          CHANGED_FILES=$(git status --porcelain | awk '{print $2}')
+          if [ -n "$CHANGED_FILES" ] && [ "$CHANGED_FILES" != "deals.json" ]; then
+            echo "::error::Unexpected files modified: $CHANGED_FILES (only deals.json may change)."
+            exit 1
+          fi
+
+      - name: Commit & push updated deals.json to main
+        if: inputs.dry_run != true
+        run: |
+          if git diff --quiet deals.json; then
+            echo "No changes to deals.json; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          TODAY_PT=$(TZ="America/Los_Angeles" date +"%Y-%m-%d")
+          git add deals.json
+          git commit -m "Daily price & discount check ($TODAY_PT)"
+          git pull --rebase origin main
+          git push origin main
