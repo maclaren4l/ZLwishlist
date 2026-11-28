@@ -24,8 +24,12 @@ This project intentionally uses a **single-file architecture** (`index.html`) wi
 
 ```text
 ZLwishlist/
-├── index.html      # Complete application (HTML layout, Tailwind config, deal catalog, Firebase sync)
-└── README.md       # Project documentation & IDE maintenance guide (this file)
+├── index.html                        # Application UI, Firebase sync, and live price-check banner
+├── deals.json                        # Wishlist catalog, prices, promos & lastVerified timestamp
+├── scripts/
+│   ├── daily_sales_workflow.py       # Store-grouped parallel live-sales checker workflow
+│   └── apply_price_updates.py        # Validated deals.json updater (ID lock + purchased-item freeze)
+└── zlwishlist_project_maintenance_guide.md
 ```
 
 ---
