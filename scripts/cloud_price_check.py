@@ -31,7 +31,7 @@ FIREBASE_CLAIMS_URL = (
     "wishlistTracker/zara2026/claimsByKid.json"
 )
 PT_TZ = ZoneInfo("America/Los_Angeles")
-DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip() or "gemini-3.8-flash"
 
 
 def fetch_purchased_items() -> set[tuple[str, str]]:
@@ -221,6 +221,10 @@ def check_batch(
                 print(f"[INFO] {batch_name}: falling back to text JSON parsing with Google Search grounding.")
                 use_structured = False
                 continue
+
+            # Fail fast on non-retryable auth / missing-model errors
+            if any(code in err_str for code in ("404 NOT_FOUND", "401 UNAUTHENTICATED", "403 PERMISSION_DENIED")):
+                return batch_name, [], last_err
 
             # Backoff for rate limits (429) or transient 5xx / JSON parse glitches
             wait_s = min(60, 4 * (2 ** (attempt - 1)))
