@@ -2,9 +2,10 @@ name: Daily Wishlist Price & Discount Check
 
 on:
   schedule:
-    # 07:00 AM Pacific Standard Time (UTC-8) = 15:00 UTC daily
+    # 07:17 AM Pacific Standard Time (UTC-8) = 15:17 UTC daily
+    # Off-peak minute avoids GitHub Actions top-of-hour (:00) cron delays/drops.
     # (During Pacific Daylight Time / UTC-7 in summer, change 15 -> 14 if desired)
-    - cron: '0 15 * * *'
+    - cron: '17 15 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
