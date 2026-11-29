@@ -240,6 +240,13 @@
               <!-- Rendered dynamically -->
             </div>
           </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Parent:</span>
+            <div class="flex flex-wrap items-center gap-1.5" id="parentRatingPillsContainer">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
         </div>
 
         <!-- Search Input -->
@@ -267,7 +274,7 @@
       <!-- Empty Filter State -->
       <div id="emptyState" class="hidden bg-white rounded-2xl border border-cream-200 p-12 text-center">
         <p class="text-lg font-semibold text-slate-700">No wishlist items match your current filters.</p>
-        <p class="text-sm text-slate-500 mt-1">Try switching the Category, Deals, or Status filter back to "All".</p>
+        <p class="text-sm text-slate-500 mt-1">Try switching the Category, Deals, Status, or Parent filter back to "All".</p>
         <div id="emptyExternalSearch" class="hidden mt-4 flex flex-wrap items-center justify-center gap-2"></div>
         <button id="clearFiltersBtn" class="mt-4 px-4 py-2 rounded-xl bg-forest-900 text-white text-sm font-semibold hover:bg-forest-800 transition cursor-pointer">
           Reset Filters
@@ -350,6 +357,40 @@
       { id: 'claimed', label: 'Claimed' }
     ];
 
+    const PARENT_RATING_CONFIG = {
+      good: {
+        emoji: '😊',
+        label: 'Recommended',
+        searchTerms: 'parent pick good recommend recommended smiley',
+        badgeClasses: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        activePillClasses: 'bg-emerald-700 text-white border-emerald-700 shadow-2xs',
+        hoverPillClasses: 'hover:border-emerald-600 hover:text-emerald-800'
+      },
+      mid: {
+        emoji: '😐',
+        label: 'Mid',
+        searchTerms: 'parent mid okay neutral straight',
+        badgeClasses: 'bg-amber-50 text-amber-900 border-amber-200',
+        activePillClasses: 'bg-amber-600 text-white border-amber-600 shadow-2xs',
+        hoverPillClasses: 'hover:border-amber-600 hover:text-amber-800'
+      },
+      bad: {
+        emoji: '☹️',
+        label: 'Not Recommended',
+        searchTerms: 'parent bad not recommended avoid sad',
+        badgeClasses: 'bg-berry-100 text-berry-700 border-berry-200',
+        activePillClasses: 'bg-berry-600 text-white border-berry-600 shadow-2xs',
+        hoverPillClasses: 'hover:border-berry-600 hover:text-berry-700'
+      }
+    };
+
+    const PARENT_RATING_FILTERS = [
+      { id: 'all', label: 'All', title: 'Show all items' },
+      { id: 'good', label: '😊', title: 'Parent satisfaction: Recommended' },
+      { id: 'mid', label: '😐', title: 'Parent satisfaction: Mid' },
+      { id: 'bad', label: '☹️', title: 'Parent satisfaction: Not Recommended' }
+    ];
+
     // =========================================================================
     // 3. APPLICATION STATE & MULTI-KID SYNC ENGINE
     // =========================================================================
@@ -363,6 +404,7 @@
       selectedCategory: 'all',
       selectedDealType: 'all',
       selectedStatus: 'all',
+      selectedParentRating: 'all',
       searchQuery: ''
     };
 
@@ -679,6 +721,7 @@
             appState.selectedCategory = 'all';
             appState.selectedDealType = 'all';
             appState.selectedStatus = 'all';
+            appState.selectedParentRating = 'all';
             appState.searchQuery = '';
             document.getElementById('searchInput').value = '';
             refreshAll();
@@ -913,6 +956,37 @@
           renderDealsGrid();
         });
       });
+
+      const parentRatingContainer = document.getElementById('parentRatingPillsContainer');
+      const ratingCounts = { good: 0, mid: 0, bad: 0 };
+      activeDeals.forEach(d => {
+        if (d.parentRating && ratingCounts[d.parentRating] !== undefined) {
+          ratingCounts[d.parentRating]++;
+        }
+      });
+
+      parentRatingContainer.innerHTML = PARENT_RATING_FILTERS.map(pr => {
+        const isActive = appState.selectedParentRating === pr.id;
+        const cfg = PARENT_RATING_CONFIG[pr.id];
+        const baseClasses = 'px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer border';
+        const stateClasses = isActive
+          ? (cfg ? cfg.activePillClasses : 'bg-forest-900 text-white border-forest-900 shadow-2xs')
+          : `bg-white text-slate-600 border-slate-200 ${cfg ? cfg.hoverPillClasses : 'hover:border-forest-700 hover:text-forest-900'}`;
+        const countSuffix = pr.id === 'all' ? '' : ` (${ratingCounts[pr.id]})`;
+        return `
+          <button data-parent-rating="${pr.id}" title="${pr.title}" aria-label="${pr.title}" class="parent-rating-pill-btn ${baseClasses} ${stateClasses}">
+            ${pr.label}${countSuffix}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.parent-rating-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.selectedParentRating = btn.dataset.parentRating;
+          renderFilters();
+          renderDealsGrid();
+        });
+      });
     }
 
     function getCategoryBadgeStyle(category) {
@@ -963,8 +1037,13 @@
         if (appState.selectedStatus === 'unclaimed' && isClaimed) return false;
         if (appState.selectedStatus === 'claimed' && !isClaimed) return false;
 
+        if (appState.selectedParentRating !== 'all' && item.parentRating !== appState.selectedParentRating) {
+          return false;
+        }
+
         if (appState.searchQuery.trim() !== '') {
           const q = appState.searchQuery.toLowerCase().trim();
+          const ratingCfg = PARENT_RATING_CONFIG[item.parentRating];
           const haystack = [
             item.title,
             item.store,
@@ -972,7 +1051,8 @@
             item.promoCode || '',
             item.promoLabel || '',
             item.note || '',
-            item.goWishReserved ? 'reserved gowish' : ''
+            item.goWishReserved ? 'reserved gowish' : '',
+            ratingCfg ? ratingCfg.searchTerms : ''
           ].join(' ').toLowerCase();
           if (!haystack.includes(q)) return false;
         }
@@ -1096,6 +1176,21 @@
           `;
         }
 
+        const parentRatingCfg = PARENT_RATING_CONFIG[item.parentRating];
+        const parentRatingBadgeHtml = parentRatingCfg
+          ? `
+            <div class="mb-2.5">
+              <span
+                class="inline-flex items-center justify-center text-base leading-none px-2.5 py-1 rounded-full border ${parentRatingCfg.badgeClasses}"
+                title="Parent satisfaction: ${parentRatingCfg.label}"
+                aria-label="Parent satisfaction: ${parentRatingCfg.label}"
+              >
+                ${parentRatingCfg.emoji}
+              </span>
+            </div>
+          `
+          : '';
+
         const priceHtml = item.salePrice > 0
           ? `<span class="text-2xl font-extrabold text-forest-950">${formatCurrency(item.salePrice)}</span>
              ${item.originalPrice && item.originalPrice > item.salePrice ? `<span class="text-sm text-slate-400 line-through">${formatCurrency(item.originalPrice)}</span>` : ''}`
@@ -1133,6 +1228,8 @@
                   </span>
                   ${topRightBadgeHtml}
                 </div>
+
+                ${parentRatingBadgeHtml}
 
                 <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug ${isPurchased ? 'line-through decoration-slate-400 text-slate-600' : ''}">
                   ${item.title}
@@ -1388,6 +1485,7 @@
       appState.selectedCategory = 'all';
       appState.selectedDealType = 'all';
       appState.selectedStatus = 'all';
+      appState.selectedParentRating = 'all';
       appState.searchQuery = '';
       document.getElementById('searchInput').value = '';
       renderFilters();

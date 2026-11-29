@@ -31,7 +31,8 @@ ZLwishlist/
 ├── scripts/
 │   ├── cloud_price_check.py          # Gemini API + Google Search grounding price checker (GitHub Actions)
 │   ├── apply_price_updates.py        # Validated deals.json updater (ID lock + purchased-item freeze)
-│   └── daily_sales_workflow.py       # Optional local Antigravity parallel live-sales workflow
+│   ├── daily_sales_workflow.py       # Optional local Antigravity parallel live-sales workflow
+│   └── rate_items.py                 # Local item-by-item Parent Satisfaction rating UI (saves to deals.json)
 └── zlwishlist_project_maintenance_guide.md
 ```
 
@@ -101,9 +102,15 @@ Open `deals.json` and edit `kids.zara.deals` or `kids.leila.deals`. Each item fo
   "promoLabel": "20% off sitewide",
   "url": "https://www.example.com/...",
   "goWishUrl": "https://gowish.com/...",
-  "image": "https://img.gowish.com/..."
+  "image": "https://img.gowish.com/...",
+  "parentRating": "good"
 }
 ```
+
+### Parent Satisfaction Ratings (`parentRating`)
+* Each item supports an optional `"parentRating"` field: `"good"` (`😊`), `"mid"` (`😐`), `"bad"` (`☹️`), or `null` (unrated — no badge shown).
+* Ratings are preserved automatically during daily cloud price checks (`scripts/apply_price_updates.py`).
+* **Easy Item-by-Item Rating Tool:** Run `python3 scripts/rate_items.py` locally to open a visual grid of Zara's and Leila's items where clicking 😊 / 😐 / ☹️ auto-saves directly to `deals.json`. Commit and push `deals.json` when finished to publish to GitHub Pages.
 
 ### How Discount Badges & Filters Work
 * An item is automatically marked **On Sale** if **any** of these are true:
