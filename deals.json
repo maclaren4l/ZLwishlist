@@ -1,6 +1,6 @@
 {
-  "lastVerified": "2026-12-02T05:09:36-08:00",
-  "lastVerifiedDisplay": "Dec 2, 2026 at 5:09 AM PST",
+  "lastVerified": "2026-12-03T09:22:12-08:00",
+  "lastVerifiedDisplay": "Dec 3, 2026 at 9:22 AM PST",
   "kids": {
     "zara": {
       "id": "zara",
@@ -1632,11 +1632,11 @@
           "title": "RIP CURL Hibiscus Logo Tee (White, Cotton)",
           "category": "Apparel & Shoes",
           "store": "Rip Curl US",
-          "salePrice": 23.99,
-          "originalPrice": 32.95,
+          "salePrice": 32.95,
+          "originalPrice": null,
           "note": "White cotton logo tee",
           "promoCode": null,
-          "promoLabel": "Black Friday Sale",
+          "promoLabel": null,
           "url": "https://www.ripcurl.com/us/hibiscus-archive-boxy-tee-0qywte",
           "goWishUrl": "https://gowish.com/wishlists/c9BcEYcaDIlRvtw4/wish/wUkF1XXPwInIytKa",
           "image": "https://img.gowish.com/gowish-prod-storage/files/c7/0f/79/41/60/82/da/15/32/39/9ba8514d8752736cf39b.jpeg?format=jpg&auto=webp&width=675&height=900&fit=cover&quality=85",
