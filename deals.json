@@ -1,6 +1,6 @@
 {
-  "lastVerified": "2026-12-17T11:47:23-08:00",
-  "lastVerifiedDisplay": "Dec 17, 2026 at 11:47 AM PST",
+  "lastVerified": "2026-12-18T11:50:20-08:00",
+  "lastVerifiedDisplay": "Dec 18, 2026 at 11:50 AM PST",
   "kids": {
     "zara": {
       "id": "zara",
@@ -815,7 +815,7 @@
           "store": "Walmart",
           "salePrice": 68.99,
           "originalPrice": 149.99,
-          "note": "Beige velvet swivel vanity chair on current active deal",
+          "note": "Beige velvet swivel vanity chair on active deal",
           "promoCode": null,
           "promoLabel": "Deal",
           "url": "https://www.walmart.com/ip/COOLHUT-Beige-Vanity-Chair-Swivel-Makeup-Chair-with-Golden-Base-Adjustable-Heigh-Home-Office-Desk-Chairs-Modern-Makeup-Velvet-Vanity-Chairs-for-Bedroom/5402927282",
@@ -1008,8 +1008,8 @@
           "title": "Apple iPhone 14 Plus Smartphone (Midnight, 128GB)",
           "category": "Tech & Accessories",
           "store": "Best Buy",
-          "salePrice": 324.99,
-          "originalPrice": 345.0,
+          "salePrice": 319.98,
+          "originalPrice": 347.99,
           "note": "Midnight, 128GB (Refurbished Excellent at Best Buy)",
           "promoCode": null,
           "promoLabel": "Refurbished Excellent Deal",
@@ -1662,7 +1662,7 @@
           "title": "Paul Frank Julius Stars T-Shirt",
           "category": "Apparel & Shoes",
           "store": "Kohl's",
-          "salePrice": 9.74,
+          "salePrice": 9.99,
           "originalPrice": 12.99,
           "note": "Juniors' Paul Frank Star Graphic Tee sale price updated",
           "promoCode": null,
