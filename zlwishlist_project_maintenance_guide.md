@@ -129,7 +129,7 @@ Prices, promo codes, and the webpage's **"Prices last checked"** timestamp are a
 
 ### How It Works
 1. **Schedule:** `.github/workflows/daily-price-check.yml` runs every day at **7:00 AM PST** (`0 15 * * *` UTC).
-2. **Holiday Cutoff:** Scheduled runs automatically stop after **December 19, 2026** so API credits aren't consumed after Christmas shopping wraps up. (Manual runs still work anytime.)
+2. **Holiday Cutoff:** Scheduled runs automatically stop after **December 25, 2026** so API credits aren't consumed after Christmas shopping wraps up. (Manual runs still work anytime.)
 3. **Price Search (`scripts/cloud_price_check.py`):**
    * Queries Firebase (read-only) to skip already-purchased items.
    * Groups remaining items by store (~11–12 batches) and checks live prices & promo codes via **`gemini-3.5-flash-lite`** with **Google Search grounding** (5,000 free search grounding requests/month on Tier 1).
@@ -144,7 +144,7 @@ Prices, promo codes, and the webpage's **"Prices last checked"** timestamp are a
 * **Run Manually Anytime:** Open **Actions → Daily Wishlist Price & Discount Check → Run workflow**.
   * Check **`dry_run`** to preview changes without committing.
   * Optionally override **`model`** (defaults to `gemini-3.5-flash-lite`).
-* **Extending the Cutoff Date:** Edit `20261219` in `.github/workflows/daily-price-check.yml` if you want scheduled runs to continue past Dec 19, 2026.
+* **Extending the Cutoff Date:** Edit `20261225` in `.github/workflows/daily-price-check.yml` if you want scheduled runs to continue past Dec 25, 2026.
 
 ---
 
