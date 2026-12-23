@@ -32,13 +32,13 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - name: Check holiday schedule cutoff (auto-stops after Dec 19, 2026)
+      - name: Check holiday schedule cutoff (auto-stops after Dec 25, 2026)
         id: cutoff
         if: github.event_name == 'schedule'
         run: |
           TODAY_PT=$(TZ="America/Los_Angeles" date +"%Y%m%d")
-          if [ "$TODAY_PT" -gt "20261219" ]; then
-            echo "Holiday schedule ended after Dec 19, 2026 (today is $TODAY_PT); skipping to save API credits."
+          if [ "$TODAY_PT" -gt "20261225" ]; then
+            echo "Holiday schedule ended after Dec 25, 2026 (today is $TODAY_PT); skipping to save API credits."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
